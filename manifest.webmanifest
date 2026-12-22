@@ -1,0 +1,26 @@
+{
+  "name": "SS Ciudad Real · Semana Santa de Ciudad Real",
+  "short_name": "SS Ciudad Real",
+  "description": "Agenda cofrade, hermandades, fototeca y actualidad de la Semana Santa de Ciudad Real.",
+  "lang": "es",
+  "dir": "ltr",
+  "id": "/ssciudadreal-prueba/",
+  "start_url": "/ssciudadreal-prueba/hoy",
+  "scope": "/ssciudadreal-prueba/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A0908",
+  "theme_color": "#0A0908",
+  "categories": ["lifestyle", "travel", "news"],
+  "icons": [
+    { "src": "/ssciudadreal-prueba/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/ssciudadreal-prueba/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/ssciudadreal-prueba/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Agenda", "url": "/ssciudadreal-prueba/agenda", "icons": [{ "src": "/ssciudadreal-prueba/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Fototeca", "url": "/ssciudadreal-prueba/fototeca", "icons": [{ "src": "/ssciudadreal-prueba/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Hermandades", "url": "/ssciudadreal-prueba/hermandades", "icons": [{ "src": "/ssciudadreal-prueba/icons/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Noticias", "url": "/ssciudadreal-prueba/noticias", "icons": [{ "src": "/ssciudadreal-prueba/icons/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
