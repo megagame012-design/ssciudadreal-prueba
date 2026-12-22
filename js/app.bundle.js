@@ -1447,7 +1447,7 @@ function openViewer(items, index = 0, sourceEl = null){
     const cur = $(`.vw-th[data-k="${i}"]`, strip); if (cur) cur.scrollIntoView({ inline:'center', block:'nearest', behavior: anim ? 'smooth' : 'auto' });
     $('[data-vw=pin]', layer).classList.toggle('is-on', prefs.pinned.includes(it.url));
     $('.vw-info-body', layer).innerHTML = al ? `<h2 class="t-title2">${esc(al.titulo)}</h2><p class="c2 t-subhead">${esc(al.herm ? al.herm.name : al.hermandad || '')}</p>
-      <dl class="vw-meta"><div><dt>Fecha</dt><dd>${esc(new Date(al.fecha + 'T12:00').toLocaleDateString('es-ES', { weekday:'long', day:'numeric', month:'long', year:'numeric' }))}</dd></div><div><dt>Tipo</dt><dd>${esc(al.tipo ? al.tipo.charAt(0).toUpperCase() + al.tipo.slice(1) : 'Culto')}</dd></div>${al.lugar ? `<div><dt>Lugar</dt><dd>${esc(al.lugar)}</dd></div>` : ''}${al.foto === '' ? '' : `<div><dt>Fotografía</dt><dd>${esc(al.foto || 'SS Ciudad Real')}</dd></div>`}</dl>
+      <dl class="vw-meta"><div><dt>Fecha</dt><dd>${esc(new Date(al.fecha + 'T12:00').toLocaleDateString('es-ES', { weekday:'long', day:'numeric', month:'long', year:'numeric' }))}</dd></div><div><dt>Tipo</dt><dd>${esc(al.tipo ? al.tipo.charAt(0).toUpperCase() + al.tipo.slice(1) : 'Culto')}</dd></div>${al.lugar ? `<div><dt>Lugar</dt><dd>${esc(al.lugar)}</dd></div>` : ''}${al.foto === '' ? '' : `<div><dt>Fotografía</dt><dd>${al.fotoUrl ? `<a class="vw-credit" href="${esc(al.fotoUrl)}" target="_blank" rel="noopener">${esc(al.foto)}</a>` : esc(al.foto || 'SS Ciudad Real')}</dd></div>`}</dl>
       ${al.herm ? `<button type="button" class="btn btn-tinted btn-wide" data-go="/hermandades/${al.herm.id}">${icon('hermandades', 20)} Ver la hermandad</button>` : ''}` : `<h2 class="t-title3">${esc(it.herm ? it.herm.name : 'Foto')}</h2>
       ${it.herm ? `<p class="c2 t-subhead">${esc(it.herm.h.titulares || '')}</p>` : ''}
       <dl class="vw-meta">${it.herm ? `<div><dt>Jornada</dt><dd>${esc(titleCase(it.herm.j))}</dd></div><div><dt>Sede</dt><dd>${esc(it.herm.h.sede || '—')}</dd></div>` : ''}
@@ -2254,11 +2254,13 @@ register('/reportajes', 'hoy', () => {
 let abierto = null;
 // Con enlace directo al libro no hay biblioteca detrás: se abre al salir
 const salir = () => document.querySelector('.rp-screen') ? back() : navigate('/reportajes', { replace:true });
-register('/reportajes/([^/]+)', 'hoy', id => {
+const lector = cerrar => id => {
   const r = porId(id); if (!r) return null;
-  return screen({ title:r.titulo, noNav:true, large:false, content:'', onShow: s => { if (!abierto) abierto = abrirLibro(r, salir); s.el.classList.add('rp-under'); },
+  return screen({ title:r.titulo, noNav:true, large:false, content:'', onShow: s => { if (!abierto) abierto = abrirLibro(r, cerrar); s.el.classList.add('rp-under'); },
     onDestroy: () => { if (abierto) { abierto.cerrar(); abierto = null; } const b = $('.rp-screen [data-abrir]'); if (b) b.textContent = seguir(r.id); } });
-});
+};
+register('/reportajes/([^/]+)', 'hoy', lector(salir));
+register('/noticias/reportaje/([^/]+)', 'noticias', lector(back));   // abierto desde Noticias: al cerrar se vuelve allí
 Object.assign(__exports, { reportajesFeature });
 });
 __def("js/screens/libro.js", function(__exports){
@@ -3041,7 +3043,7 @@ const findHerm = name => { const n = slug(name || ''); return n ? HERMS.find(x =
 const ALBUMS = (typeof ALBUMES !== 'undefined' ? ALBUMES : []).map(a => {
   const herm = findHerm(a.hermandad);
   const album = { ...a, herm, lugar: a.lugar || (herm && herm.h.sede) || '' };
-  album.photos = (a.fotos || []).map((f, k) => ({ url:`img/fototeca/${a.id}/${f}`, herm, album, k, credit:'SS Ciudad Real' }));
+  album.photos = (a.fotos || []).map((f, k) => ({ url:`img/fototeca/${a.id}/${f}`, herm, album, k, credit: a.foto || 'SS Ciudad Real' }));
   return album;
 }).sort((a, b) => b.fecha.localeCompare(a.fecha));
 const ALL = ALBUMS.flatMap(a => a.photos);
@@ -3153,7 +3155,8 @@ register('/fototeca/album/([^/]+)', 'fototeca', id => {
   const info = [
     cell({ icon:['agenda','red'], title:esc(cap(when(a, true))), sub:esc(tipo(a)), chev:false }),
     a.lugar ? cell({ icon:['church','gold'], title:esc(a.lugar), sub:'Lugar', chev:false }) : '',
-    hname ? cell({ icon:['hermandades','purple'], title:esc(hname), sub:'Hermandad', go: a.herm ? `/hermandades/${a.herm.id}` : '', chev: !!a.herm }) : ''
+    hname ? cell({ icon:['hermandades','purple'], title:esc(hname), sub:'Hermandad', go: a.herm ? `/hermandades/${a.herm.id}` : '', chev: !!a.herm }) : '',
+    a.foto ? cell({ icon:['fototeca','blue'], title:esc(a.foto), sub:'Fotografía', chev:false, href:a.fotoUrl || '', external:!!a.fotoUrl }) : ''
   ].filter(Boolean);
   const content = `
     <header class="album-hero${c ? '' : ' no-cover'}${soon(a) ? ' is-soon' : ''}">
@@ -3172,7 +3175,7 @@ register('/fototeca/album/([^/]+)', 'fototeca', id => {
     ${section(info)}
     ${a.photos.length ? `<div class="album-mosaic">${a.photos.map((p, k) => `<button type="button" class="am-item ph" data-ph="${k}" aria-label="Foto ${k + 1} de ${a.photos.length}">${img(p.url, 640, { ws:[640, 1350], sizes:'(min-width:760px) 25vw, 50vw' })}</button>`).join('')}</div>`
       : `<div class="empty">${icon('fototeca', 44)}<span class="soon-pill static">Próximamente</span><h3>Álbum en construcción</h3><p>${a.fecha > new Date().toISOString().slice(0, 10) ? 'SS Ciudad Real estará en este culto. Las fotografías llegarán aquí muy pronto.' : 'Estamos preparando las fotografías de este culto. Muy pronto, aquí.'}</p></div>`}
-    <p class="home-foot">${soon(a) ? 'Álbum en construcción · SS Ciudad Real' : `${plural(a.photos.length, 'fotografía', 'fotografías')} de SS Ciudad Real`}</p>`;
+    <p class="home-foot">${soon(a) ? 'Álbum en construcción · SS Ciudad Real' : `${plural(a.photos.length, 'fotografía', 'fotografías')} de ${esc(a.foto || 'SS Ciudad Real')}`}</p>`;
   return screen({ title:a.titulo, navTitle: tipo(a), large:false, grouped:true, clearNav:!!c, content, setup: s => {
     if (c) {
       s.el.classList.add('has-stretch');
@@ -4004,6 +4007,15 @@ const ageDays = n => { const m = String(n.date || '').match(/^(\d{4})-(\d{2})(?:
   return Math.round((parseISO(TODAY) - new Date(+m[1], +m[2] - 1, +(m[3] || 1))) / 864e5); };
 const pic = (n, w, o = {}) => img(n.coverImage, w, { pos:n.coverPos || '', ...o });
 
+/* ---------- Reportajes: tira que se desliza de lado, encima de las noticias ---------- */
+const reportajesTira = () => { const L = typeof REPORTAJES !== 'undefined' ? REPORTAJES : []; if (!L.length) return ''; return `
+      <section class="np-rep" aria-labelledby="np-rep-h">
+        <h2 class="np-mes-h" id="np-rep-h">Reportajes</h2>
+        <div class="np-rep-rail">${L.map(r => `<button type="button" class="np-rep-c" data-go="/noticias/reportaje/${r.id}" style="--rp:${r.color}" aria-label="Abrir el reportaje «${esc(r.titulo)}»">
+          <img src="${r.portada.replace(/(\.\w+)$/, '-640$1')}" alt="" width="1000" height="1414" decoding="async" draggable="false">
+          <span><b>${esc(r.titulo)}</b><em>${esc(r.gancho)}</em><i>Abrir el libro${icon('chevR', 14)}</i></span></button>`).join('')}</div>
+      </section>`; };
+
 /* ---------- Portada ---------- */
 const leadStory = (n, big) => `
   <button type="button" class="np-lead${big ? ' is-first' : ''} np-rev" data-go="/noticias/${n.id}" data-news="${n.id}">
@@ -4037,13 +4049,21 @@ register('/noticias', 'noticias', () => {
   const all = NOTICIAS.slice();
   if (!all.length) return screen({ title:'Noticias', titleAside: profileBtn(), grouped:true,
     content:`<div class="empty">${icon('newspaper', 44)}<h3>Sin noticias</h3><p>Aquí aparecerá la actualidad cofrade de Ciudad Real.</p></div>` });
-  const [first, ...rest] = all;
-  const featured = rest.filter(n => n.destacada);
-  const others = rest.filter(n => !n.destacada);
-  const now = others.filter(n => ageDays(n) <= 21), old = others.filter(n => ageDays(n) > 21);
+  const first = all[0];
+  // Por meses, del más reciente al más antiguo: dentro de cada mes, portada o destacada, las de estos días y el resto en lista
+  const meses = [...new Set(all.map(n => String(n.date).slice(0, 7)))].sort().reverse();
+  const mes = m => {
+    const de = all.filter(n => String(n.date).startsWith(m)), top = de.filter(n => n === first || n.destacada), r = de.filter(n => !top.includes(n));
+    const now = r.filter(n => ageDays(n) <= 21), old = r.filter(n => ageDays(n) > 21);
+    return `<section class="np-mes"><h2 class="np-mes-h">${esc(cap(MONTHS[+m.slice(5, 7) - 1]))} <span class="tnum">${m.slice(0, 4)}</span></h2>
+      ${top.map(n => leadStory(n, n === first)).join('')}
+      ${now.length ? `<div class="np-cols${now.length === 2 ? ' is-2' : ''}">${now.map(item).join('')}</div>` : ''}
+      ${old.length ? `<div class="np-arch">${old.map(archRow).join('')}</div>` : ''}</section>`;
+  };
   const secs = [...new Set(all.map(sec))];
   const content = `
     <div class="np">
+      ${reportajesTira()}
       <header class="np-mast">
         <div class="np-mast-band">
           <div class="np-mast-id"><b>Actualidad cofrade</b><span>Ciudad Real</span></div>
@@ -4054,10 +4074,7 @@ register('/noticias', 'noticias', () => {
       </header>
       <div class="np-results" hidden aria-live="polite"></div>
       <div class="np-main">
-      ${leadStory(first, true)}
-      ${featured.map(n => leadStory(n, false)).join('')}
-      ${now.length ? `<section class="np-sec"><h2 class="np-h"><span>Actualidad</span></h2><div class="np-cols">${now.map(item).join('')}</div></section>` : ''}
-      ${old.length ? `<section class="np-sec"><h2 class="np-h"><span>Noticias anteriores</span></h2><div class="np-arch">${old.map(archRow).join('')}</div></section>` : ''}
+      ${meses.map(mes).join('')}
       </div>
       <p class="np-foot">Fuentes citadas en cada noticia · Redacción SS Ciudad Real</p>
     </div>`;
@@ -4153,7 +4170,7 @@ register('/noticias/(\\d+)', 'noticias', id => {
         ${stand ? `<p class="ar-stand selectable">${stand}</p>` : ''}
         <div class="ar-by">
           <img class="ar-by-mark" src="icons/icon-192.png" alt="" width="40" height="40">
-          <span class="ar-by-txt"><b>Redacción SS Ciudad Real</b><small>${esc(n.source ? 'Fuente: ' + n.source : 'SS Ciudad Real')} · ${mins(n)} min de lectura</small></span>
+          <span class="ar-by-txt"><b>Redacción SS Ciudad Real</b><small>${n.sourceUrl ? `Fuente: <a class="ar-src" href="${esc(n.sourceUrl)}" target="_blank" rel="noopener">${esc(n.source)}</a>` : esc(n.source ? 'Fuente: ' + n.source : 'SS Ciudad Real')} · ${mins(n)} min de lectura</small></span>
           <button type="button" class="ar-share" data-share aria-label="Compartir">${icon('share', 18)}</button>
         </div>
       </header>
@@ -4162,6 +4179,7 @@ register('/noticias/(\\d+)', 'noticias', id => {
         ${evs.length ? `<aside class="ar-side np-rev"><h2 class="ar-side-h">En la agenda</h2><div class="ar-tks">${evs.map(ticket).join('')}</div><p class="ar-side-note">Toca un acto para verlo y añadirlo a tu calendario.</p></aside>` : ''}
       </div>
       ${imgs.length ? `<section class="ar-gal np-rev"><h2 class="ar-sec-h"><span>Imágenes</span></h2><div class="ar-gal-strip">${imgs.map((u, k) => `<button type="button" class="ar-gal-ph ph" data-nph="${k}" aria-label="Imagen ${k + 1}">${img(u, 900, { ws:[480, 900] , sizes:'(min-width:760px) 420px, 80vw' })}</button>`).join('')}</div></section>` : ''}
+      ${n.sourceUrl || n.fotoCredit ? `<p class="ar-cred">${n.sourceUrl ? `Noticia elaborada por SS Ciudad Real a partir de la información publicada por <a class="ar-src" href="${esc(n.sourceUrl)}" target="_blank" rel="noopener">${esc(n.source)}</a>.` : ''}${n.fotoCredit ? ` Fotografías: ${esc(n.fotoCredit)}.` : ''}</p>` : ''}
       <div class="ar-actions"><button type="button" class="btn btn-filled btn-wide" data-share>${icon('share', 20)} Compartir noticia</button></div>
       ${more.length ? `<section class="ar-more np-rev"><h2 class="ar-sec-h"><span>Seguir leyendo</span></h2><div class="ar-more-grid">${more.map(m => `
         <button type="button" class="ar-more-card" data-go="/noticias/${m.id}"><span class="ar-more-ph ph">${pic(m, 600, { ws:[360, 600], sizes:'(min-width:760px) 260px, 40vw' })}</span>
@@ -4182,7 +4200,7 @@ register('/noticias/(\\d+)', 'noticias', id => {
     };
     s.scroller.addEventListener('scroll', onScroll, { passive:true }); onScroll();
     s.el.addEventListener('click', e => {
-      const p = e.target.closest('[data-nph]'); if (p) openViewer(imgs.map(u => ({ url:u, credit:n.source })), +p.dataset.nph, p);
+      const p = e.target.closest('[data-nph]'); if (p) openViewer(imgs.map(u => ({ url:u, credit:n.fotoCredit || n.source })), +p.dataset.nph, p);
       if (e.target.closest('[data-share]')) share(n.title, `${location.origin}/noticias/${n.id}`, toast);
     });
   } });
