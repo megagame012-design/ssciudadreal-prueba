@@ -7,24 +7,35 @@ const IMG_BANDA = "img/banda-coronacion.webp";
 const IMG_CARTEL_DESC = "img/cartel-descendimiento.webp";
 const IMG_FERIA_SAB = "img/feria-sabado.webp";
 const IMG_FERIA_DOM = "img/feria-domingo.webp";
+/* Comentarios de las noticias (Supabase). url: https://xxxx.supabase.co · key: la «publishable key», que es pública */
+const COMENTARIOS = { url:'https://qpwnymeblsgaicjapdsl.supabase.co', key:'sb_publishable_gWwmZihNvE3qJeW5YML9jA_wchQ1uQ4' };
+
 const NOTICIAS = [
 {
 "id": 14,
+"recursos": [
+{ "tras": 0, "tipo": "cifras", "datos": [[20, "min", "antes llegan Medinaceli y la Esperanza a la Plaza Mayor"], [27, "feb", "nueva fecha para presentar el cartel"], [35934, "€", "a repartir entre las hermandades"]] },
+{ "tras": 2, "tipo": "desfase", "titulo": "Cuánto cambia cada horario", "filas": [["Coronación y Prendimiento", -30, "salida y entrada"], ["Medinaceli y Esperanza", -20, "llegada a la Plaza Mayor"]] },
+{ "tras": 4, "tipo": "fecha", "de": "2027-02-20", "a": "2027-02-27" }
+],
+"sangre": { "3": 0 },
+"sangrePos": { "3": "46% 100%" },
 "seccion": "Asociación de Cofradías",
 "date": "2026-12-22",
 "title": "El Encuentro del Martes Santo se adelanta 20 minutos: así cambian los horarios de 2027",
 "source": "La Tribuna de Ciudad Real",
 "sourceUrl": "https://www.latribunadeciudadreal.es/noticia/zf333331a-a61c-4d93-90f542510007d5f2/202612/el-encuentro-de-la-semana-santa-2027-se-adelantara-20-minutos",
-"text": "La Semana Santa de 2027 ya tiene horarios e itinerarios. El pleno de la Asociación de Cofradías los aprobó el 21 de diciembre con cambios en varias jornadas, y uno de ellos toca a una de las citas más esperadas del Martes Santo: **Medinaceli y la Esperanza llegarán a la Plaza Mayor 20 minutos antes**, así que también se adelanta su Encuentro.\n\n**Qué cambia en cada hermandad**\n- **Medinaceli y Esperanza:** salen 15 minutos más tarde y ya no hacen el recorrido inicial por el barrio. A la vuelta dejan María Cristina, Cruz, Libertad y Alonso Quijano, y regresan por Calatrava, Paloma, Libertad, Cardenal Monescillo, Lanza y Mata.\n- **Las Penas:** salida y entrada, un cuarto de hora más tarde.\n- **Coronación y Prendimiento:** salida y entrada, media hora antes.\n- **Silencio:** nuevos horarios de llegada a la Plaza de la Merced y de paso por el recorrido oficial, tanto en la procesión de la Virgen del Mayor Dolor como en la del Silencio.\n- **Soledad:** deja las calles Feria y Caballeros; desde María Cristina seguirá por Toledo.\n\n**La Caridad abrirá la Pasionaria de Santiago**\n\nEl Jueves Santo cambia el orden. El Santísimo Cristo de la Caridad irá en primer lugar desde la salida, un puesto que hasta ahora ocupaba la Santa Cena. Eso mueve los horarios de las cuatro hermandades de Santiago.\n\n**La presentación del cartel pasa al 27 de febrero**\n\nEstaba prevista para el día 20, pero coincidía con el Encuentro Diocesano de Cofradías y Hermandades, en Almodóvar del Campo. Se descartó el viernes 19 porque varias cofradías ya tenían actos, y será finalmente el **27 de febrero por la mañana**.\n\n**Otros acuerdos del pleno**\n\n**Vía Crucis de las cofradías.** Se quiere celebrar el primer sábado de Cuaresma, con una imagen de Cristo de la Semana Santa llevada a la Catedral. Aún depende de lo que decidan los sacerdotes del Arciprestazgo.\n\n**El paso del Resucitado.** En 2027 estrenará la talla del frontal de la canastilla y cuatro candelabros de guardabrisas, obra de José Ángel Banegas. El resto quedará terminado en 2028. El pleno aprobó además vender el paso antiguo.\n\n**Subvenciones.** Se repartirán 35.934 euros entre las hermandades, correspondientes a 2026. También se informó de las bases de la ayuda municipal de 100.000 euros para restaurar y adquirir patrimonio.\n\n**Juventud cofrade.** El domingo 27 de diciembre, a las 19:30 h, la parroquia de Santiago acoge el acto por San Juan Evangelista, su patrón.\n\n**Jornadas Arte y Cofradías.** La quinta edición, de la Facultad de Letras, será el 24 de febrero y el 3 de marzo, dedicada al patrimonio musical de la Semana Santa.\n\n**Guardapasos.** El presidente informó de las fechas de apertura, a partir de enero.",
-"coverImage": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhqZg6C3l08owyxZRQfIhmD6UdalqqweCmECcPVUF7_0c2CFy35g5i76XJbETwVP9jcw39hiaZYjW06pI67U86w8wVB-6u9A7K8AAUPOHA357foiYqhwY9nRVCxlB185TeGmDFYQbRBfzYgIhyphenhyphenR9OUXoHyx6Nh9I-OaHznMGh3S_8UF157XUiu1ABSLiZc/s1600/F-5950...jpg",
-"coverPos": "50% 45%",
-"fotoCredit": "Laura Arroyo Fotografía",
-"images": [
-"https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh4kOJRCrfXDCeJf0N5pev-iq4kOp5Vk9fuKXJuDNVDGvTbowTA0xi9wFcnMmF_ITGkmvdXLc8Ecd5t05-wzxx_i6efiKFSS_cDTFzLKwrX-Sffau5WiMhapHwCtrFsp6dxr3OaPkXerFDqNLbB0t8U3FkD1eSzzVoF71qzPkpjfae0kxGvCeWjjMe5vug/s1600/F-6015...jpg"
-]
+"text": "El pleno de la Asociación de Cofradías aprobó el 21 de diciembre los horarios e itinerarios de la Semana Santa de 2027, con cambios en varias jornadas. Uno de ellos toca a una de las citas más esperadas del Martes Santo: **Medinaceli y la Esperanza llegarán a la Plaza Mayor 20 minutos antes**, según La Tribuna de Ciudad Real, así que también se adelanta su Encuentro.\n\n**Medinaceli, la Esperanza y Las Penas, a la espera de confirmar los detalles**\n\nMedinaceli, la Esperanza y Las Penas cambiarán su recorrido y su horario el Martes Santo. Todavía no se lo han confirmado a sus hermanos, así que preferimos esperar a que sean las propias hermandades quienes den los detalles.\n\nMientras tanto, las hermandades están trabajando mucho entre ellas para ponerse de acuerdo, encajar la jornada y ofrecer un gran Martes Santo. En cuanto lo confirmen, lo contaremos aquí.\n\n**Qué cambia en cada hermandad**\n- **Medinaceli y Esperanza:** llegada a la Plaza Mayor, 20 minutos antes. El nuevo recorrido y el resto del horario, por confirmar.\n- **Las Penas:** nuevo recorrido y horario, por confirmar.\n- **Coronación y Prendimiento:** salida y entrada, media hora antes.\n- **Silencio:** nuevos horarios de llegada a la Plaza de la Merced y de paso por el recorrido oficial, tanto en la procesión de la Virgen del Mayor Dolor como en la del Silencio.\n- **Soledad:** deja las calles Feria y Caballeros; desde María Cristina seguirá por Toledo.\n\n**La Caridad abrirá la Pasionaria de Santiago**\n\nEl Jueves Santo cambia el orden. El Santísimo Cristo de la Caridad irá en primer lugar desde la salida, un puesto que hasta ahora ocupaba la Santa Cena. Eso mueve los horarios de las cuatro hermandades de Santiago.\n\n**La presentación del cartel pasa al 27 de febrero**\n\nEstaba prevista para el día 20, pero coincidía con el Encuentro Diocesano de Cofradías y Hermandades, en Almodóvar del Campo. Se descartó el viernes 19 porque varias cofradías ya tenían actos, y será finalmente el **27 de febrero por la mañana**.\n\n**Otros acuerdos del pleno**\n\n**Vía Crucis de las cofradías.** Se quiere celebrar el primer sábado de Cuaresma, con una imagen de Cristo de la Semana Santa llevada a la Catedral. Aún depende de lo que decidan los sacerdotes del Arciprestazgo.\n\n**El paso del Resucitado.** En 2027 estrenará la talla del frontal de la canastilla y cuatro candelabros de guardabrisas, obra de José Ángel Banegas. El resto quedará terminado en 2028. El pleno aprobó además vender el paso antiguo.\n\n**Subvenciones.** Se repartirán 35.934 euros entre las hermandades, correspondientes a 2026. También se informó de las bases de la ayuda municipal de 100.000 euros para restaurar y adquirir patrimonio.\n\n**Juventud cofrade.** El domingo 27 de diciembre, a las 19:30 h, la parroquia de Santiago acoge el acto por San Juan Evangelista, su patrón.\n\n**Jornadas Arte y Cofradías.** La quinta edición, de la Facultad de Letras, será el 24 de febrero y el 3 de marzo, dedicada al patrimonio musical de la Semana Santa.\n\n**Guardapasos.** El presidente informó de las fechas de apertura, a partir de enero.",
+"coverImage": "img/noticias/encuentro-2027.jpg",
+"coverPos": "35% 60%",
+"fotoCredit": "SS Ciudad Real",
+"fotoTras": [3, 2, 5],
+"pies": ["Santísimo Cristo de la Caridad", "Nuestra Señora de la Soledad", "Frontal de la canastilla del paso del Resucitado"],
+"images": ["img/noticias/caridad-2027.jpg", "img/noticias/soledad-2027.jpg", "img/noticias/frontal-resucitado.jpg"]
 },
 {
 "id": 13,
+"recursos": [{ "tras": 0, "tipo": "cifras", "datos": [[2, "millones €", "para toda la provincia"], [138, "entidades", "reciben ayuda"], [169, "solicitudes", "se presentaron"]] }],
 "seccion": "Patrimonio",
 "date": "2026-12-06",
 "title": "Así reparte la Diputación sus ayudas entre las hermandades de la capital",
@@ -47,6 +58,7 @@ const NOTICIAS = [
 },
 {
 "id": 11,
+"juntos": true,
 "seccion": "Asociación de Cofradías",
 "date": "2026-11-30",
 "title": "Los proyectos de Martín Aguirre: sala de exposiciones en el Guardapasos y abono para las tribunas",
@@ -87,6 +99,7 @@ const NOTICIAS = [
 },
 {
 "id": 8,
+"recursos": [{ "tras": 0, "tipo": "votos", "rondas": [["11 de junio", [["a favor", 11], ["en contra", 12], ["abstención", 1]]], ["7 de julio", [["Martín Aguirre", 13], ["José Manuel Moreno", 10], ["en blanco", 1]]]] }],
 "seccion": "Asociación de Cofradías",
 "date": "2026-11-06",
 "title": "El obispo ratifica a Emilio Martín Aguirre como presidente de la Asociación de Cofradías",
@@ -97,6 +110,7 @@ const NOTICIAS = [
 },
 {
 "id": 1,
+"recursos": [{ "tras": 0, "tipo": "cifras", "datos": [[30, "años", "cumple la banda en 2026"]] }],
 "seccion": "Música",
 "date": "2026-10",
 "title": "El Santo Descendimiento llevará a la Banda Coronación de Espinas de Córdoba",
@@ -107,6 +121,7 @@ const NOTICIAS = [
 },
 {
 "id": 4,
+"recursos": [{ "tras": 0, "tipo": "cifras", "datos": [[2, "millones €", "para conservar el patrimonio"], [138, "entidades", "de toda la provincia"]] }],
 "seccion": "Patrimonio",
 "date": "2026-09-16",
 "title": "Dos millones de la Diputación para conservar el patrimonio de las hermandades",
