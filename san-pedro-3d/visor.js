@@ -1,10 +1,10 @@
-import * as T from './three.js';
-import {MeshoptDecoder as MD} from './meshopt.js';
-import {exterior} from './exterior.js?v=6';
+import * as T from './three.js?v=7';
+import {MeshoptDecoder as MD} from './meshopt.js?v=7';
+import {exterior} from './exterior.js?v=7';
 const $=s=>document.querySelector(s),E=.062,W=(X,Y,z=1.62)=>new T.Vector3((X-70)*E,z,(Y-282.5)*E),mob=matchMedia('(max-width:760px)').matches,cv=$('#c');
 const R=new T.WebGLRenderer({canvas:cv,antialias:true,stencil:true,preserveDrawingBuffer:location.hostname=='localhost',powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio,mob?1.75:2));R.toneMapping=T.AgXToneMapping;R.localClippingEnabled=true;
 const cam=new T.PerspectiveCamera(66,1,.08,260);cam.rotation.order='YXZ';let yaw=0,pit=0;
-const VE='?v=6',TL=new T.TextureLoader(),AN=Math.min(8,R.capabilities.getMaxAnisotropy()),hechas={};
+const VE='?v=7',TL=new T.TextureLoader(),AN=Math.min(8,R.capabilities.getMaxAnisotropy()),hechas={};
 const tex=(u,rep,srgb=true)=>hechas[u]??=new Promise((ok,no)=>TL.load(u+VE,t=>{t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;t.anisotropy=AN;if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;ok(t)},undefined,no));
 const ESC={},curva=v=>Math.pow(v,.8)*1.05; // abre un poco las sombras, igual que en el mapa de luz
 // ---------- interior: mallas comprimidas, texturas en proyección triplanar, luz horneada y reflejos
@@ -267,4 +267,5 @@ R.setAnimationLoop(()=>{const dt=Math.min(.05,rel.getDelta());if(!vivo||!ESC[esc
 const EXP={fuera:1.0,dentro:1.22};
 document.body.classList.add('oc');window.__v={pinta:(n=1,dt=.001)=>{for(let i=0;i<n;i++)paso(dt,0);dibuja()},rec,REC,PTAS,sigue,para,paso1:d=>paso(d,0),vu:()=>vuelo,choca,dib:dibuja,cambia,va,cam,ESC,EXP,PAR,estado:()=>({esc,ip,p:cam.position.toArray(),info:R.info.render}),pon:(p,y,q)=>{aire=false;vuelo=null;cam.position.set(...p);yaw=y;pit=q}};
 $('#otra').onclick=()=>{$('#fin').classList.remove('si');rec.t=0;sigue()};$('#lib').onclick=()=>{$('#fin').classList.remove('si')};
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();window.__falla('El teléfono se ha quedado sin memoria para el 3D. Cierra otras pestañas y vuelve a entrar.')});
 preparar('fuera').then(()=>{va(0,true);const b=$('#ir');b.disabled=false;b.textContent='Empezar el recorrido';const li=$('#li');li.disabled=false;b.onclick=()=>{$('#ini').classList.add('no');document.body.classList.remove('oc');rec.t=0;sigue()};li.onclick=()=>{$('#ini').classList.add('no');document.body.classList.remove('oc');aviso(matchMedia('(pointer:coarse)').matches?'Arrastra para mirar. Toca el suelo para caminar.':'Arrastra para mirar. Haz clic en el suelo o usa las flechas para caminar.',6500)};preparar('dentro')}).catch(e=>{console.error(e);$('#ir').textContent='No se ha podido cargar'});
