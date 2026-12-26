@@ -1,40 +1,64 @@
-<!DOCTYPE html><html lang="es"><head><meta http-equiv="Cache-Control" content="no-cache"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#46192f"><title>San Pedro en 1955 · SS Ciudad Real</title>
-<style>@font-face{font-family:Nw;src:url(nw.woff2);font-weight:200 800;font-display:swap}@font-face{font-family:Hk;src:url(hk.woff2);font-weight:100 900;font-display:swap}
-*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}html,body{height:100%;overflow:hidden;background:#46192f;color:#f7efe2;font-family:Hk,sans-serif;overscroll-behavior:none}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}button:focus-visible{outline:2px solid #f7efe2;outline-offset:2px}
-canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block;cursor:grab;transition:filter .9s}canvas:active{cursor:grabbing}canvas.bn{filter:grayscale(1) contrast(1.12) sepia(.14)}
-#velo{position:fixed;inset:0;background:#46192f;opacity:0;pointer-events:none;transition:opacity .45s;z-index:4}#velo.si{opacity:1}
-#ini{position:fixed;inset:0;z-index:6;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,5vw,72px);background:linear-gradient(180deg,rgba(70,25,47,.05),rgba(70,25,47,.25) 40%,rgba(70,25,47,.96) 82%),url(portada.webp) center 30%/cover #46192f;transition:opacity .8s}#ini.no{opacity:0;pointer-events:none}
-#ini h1{font:300 clamp(56px,11vw,150px)/.86 Nw;letter-spacing:-.05em}#ini p{font:400 clamp(17px,1.5vw,21px)/1.45 Nw;max-width:34em;margin:20px 0 24px}
-#ir{align-self:flex-start;background:#f7efe2;color:#46192f;font-weight:650;font-size:17px;padding:15px 26px;border-radius:999px;min-width:210px}#ir[disabled]{background:rgba(247,239,226,.25);color:#f7efe2;cursor:default}
-#ini .bo{display:flex;flex-wrap:wrap;gap:10px}#li{font-weight:650;font-size:17px;padding:15px 24px;border-radius:999px;border:1.5px solid rgba(247,239,226,.6)}#li[disabled]{opacity:.4;cursor:default}#ini small{margin-top:16px;font-size:13px;line-height:1.45;opacity:.75;max-width:46em}
-.b{position:fixed;z-index:3;display:flex;gap:6px;top:max(14px,env(safe-area-inset-top));}.b button,.p{background:rgba(45,14,29,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-radius:999px;padding:11px 16px;font-size:14px;font-weight:600;min-height:44px}.b button.on{background:#f7efe2;color:#46192f}
-#bi{left:14px}#bd{right:14px}
-#f{position:fixed;z-index:3;left:14px;bottom:max(14px,env(safe-area-inset-bottom));width:min(400px,calc(100vw - 28px));background:#fff;color:#1f171b;border-radius:14px;overflow:hidden;box-shadow:0 18px 50px rgba(20,4,12,.4)}
-#f .c{display:flex;gap:14px;padding:16px 16px 12px}#f .im{flex:none;width:92px;height:116px;border-radius:6px;overflow:hidden;background:#eee}#f .im img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
-#f h2{font:350 27px/1 Nw;letter-spacing:-.03em;color:#46192f;margin-bottom:7px}#f p{font:400 15.5px/1.42 Nw}#f em{display:block;font:500 12px/1.35 Hk;color:#7a6a72;margin-top:7px;font-style:normal}
-#f nav{display:flex;align-items:center;border-top:1px solid #eee3ea}#f nav button{flex:1;padding:14px;font-size:14px;font-weight:650;color:#46192f}#f nav span{font-size:13px;color:#7a6a72;font-variant-numeric:tabular-nums}
-#m{position:fixed;right:14px;bottom:max(14px,env(safe-area-inset-bottom));z-index:3;width:250px;background:rgba(255,255,255,.95);border-radius:14px;padding:10px}#m svg{display:block;width:100%}#m circle.n{cursor:pointer}
-#z{position:fixed;inset:0;z-index:7;background:rgba(30,8,19,.94);display:none;align-items:center;justify-content:center;padding:20px;flex-direction:column;gap:12px}#z.si{display:flex}#z img{max-width:100%;max-height:82vh;border-radius:4px}#z p{font:400 16px/1.4 Nw;text-align:center;max-width:40em}
-#av{position:fixed;z-index:3;top:72px;left:50%;transform:translateX(-50%);opacity:0;transition:opacity .5s;pointer-events:none;font-size:14px;text-align:center;width:max-content;max-width:88vw}#av.si{opacity:1}
-#pu{position:fixed;z-index:3;left:50%;top:62%;transform:translate(-50%,-50%);background:#f7efe2;color:#46192f;font-weight:650;padding:14px 22px;border-radius:999px;display:none;box-shadow:0 10px 30px rgba(20,4,12,.4)}#pu.si{display:block}
-@media(max-width:760px){#m{display:none;bottom:auto;top:72px}#m.si{display:block}#f .im{width:74px;height:94px}#f h2{font-size:23px}#f p{font-size:14.5px}.b button{padding:10px 13px;font-size:13px}#f .c{padding:13px 13px 10px;gap:12px}#f nav button{padding:12px}}
-@media(min-width:761px){#bp{display:none}}
-.oc #f,.oc #m,.oc #av{display:none!important}
-.rec #f nav{display:none}.rec #f{max-width:min(330px,calc(100vw - 32px));background:rgba(255,253,250,.9)}.rec #f .im,.rec #m{display:none!important}.rec #f h2{font-size:1.25rem}.rec #f p{font-size:.86rem;line-height:1.4}.rec canvas{cursor:default}@media(max-width:760px){.b#bd{gap:5px;top:calc(max(14px,env(safe-area-inset-top)) + 50px)}#bn{display:none}#av{top:122px}#m{top:122px}}#marca{position:fixed;z-index:3;top:max(16px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);height:30px;pointer-events:none;filter:drop-shadow(0 1px 6px rgba(20,4,12,.65));opacity:.95;transition:opacity .4s}.oc #marca,#fin.si~#marca{opacity:0}
-#ini .lg{width:clamp(190px,24vw,330px);height:auto;margin-bottom:26px;align-self:flex-start}
-.sinf #f{opacity:0;pointer-events:none}#f{transition:opacity .45s}
-#fin{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:28px;text-align:center;color:#f7efe2;background:radial-gradient(ellipse at center,rgba(70,25,47,.90),rgba(40,10,25,.98));opacity:0;pointer-events:none;transition:opacity 1.1s}#fin.si{opacity:1;pointer-events:auto}
-#fin img{width:min(620px,84vw);height:auto;clip-path:inset(0 50% 0 50%);transition:clip-path 1.5s .5s cubic-bezier(.2,.7,.2,1)}#fin.si img{clip-path:inset(0 0 0 0)}
-#fin p{font:400 clamp(18px,1.7vw,23px)/1.45 Nw;max-width:27em;margin:26px 0 26px}#fin .bo{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}#fin .bo>*{font:650 16px/1 Hk;padding:16px 24px;border-radius:999px;border:1.5px solid rgba(247,239,226,.6);color:#f7efe2;text-decoration:none}#fin #otra{background:#f7efe2;color:#46192f;border-color:#f7efe2}
-@media(max-width:900px){#marca{height:24px;top:calc(max(14px,env(safe-area-inset-top)) + 58px);left:16px;transform:none}}@media(prefers-reduced-motion:reduce){#fin img{transition:none}}
-#vin{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(ellipse 78% 82% at 50% 48%,transparent 52%,rgba(10,5,3,.20) 78%,rgba(8,4,2,.52) 100%)}</style></head><body><canvas id="c" aria-label="Recorrido en 3D por la iglesia de San Pedro"></canvas><div id="vin"></div><div id="velo"></div>
-<div class="b" id="bi"><button id="bs" title="Volver a la portada">Salir</button><button data-e="fuera">Por fuera</button><button data-e="dentro">Por dentro</button></div>
-<div class="b" id="bd"><button id="br" class="on">Recorrido</button><button id="bp">Plano</button><button id="bn">En blanco y negro</button></div>
-<div id="av" class="p"></div><button id="pu"></button>
-<section id="f"><div class="c"><button class="im" aria-label="Ampliar la fotografía"><img alt=""></button><div><h2></h2><p></p><em></em></div></div><nav><button id="an">Anterior</button><span></span><button id="si">Siguiente</button></nav></section>
-<div id="m"></div><div id="z"><img alt=""><p></p></div>
-<section id="fin"><img src="logo.png" alt="SS Ciudad Real" width="1607" height="293"><p>San Pedro en 1955. Una recreación en 3D de SS Ciudad Real.</p><div class="bo"><button id="otra">Repetir el recorrido</button><button id="lib">Seguir por libre</button><a href="https://ssciudadreal.es/reportajes/el-otro-san-pedro" target="_blank" rel="noopener">Leer «El otro San Pedro»</a></div></section><img id="marca" src="logo.png" alt="SS Ciudad Real"><section id="ini"><img class="lg" src="logo.png" alt="SS Ciudad Real" width="1607" height="293"><h1>San Pedro<br>en 1955</h1><p>Entra en la parroquia tal como era antes de la reforma, con el coro, el templete y todos sus retablos. Está levantada sobre el plano real. Los retablos salen de las fotografías antiguas, y las imágenes, de fotos de las tallas.</p><div class="bo"><button id="ir" disabled>Cargando…</button><button id="li" disabled>Ir por libre</button></div><small>Reconstrucción orientativa. Las alturas están calculadas a partir de las fotos. La escalera y el camarín del Nazareno son una recreación de cómo pudieron ser. Solo están las imágenes que se veneraban aquí en 1955, con flores inventadas. El Nazareno y la Soledad llevan la ropa de las fotos actuales. La espalda del Nazareno y las partes que no salen en las fotos están completadas. El color de los retablos que solo se conocen en blanco y negro es una interpretación, igual que las fotografías con color añadido con IA. <span style=\"white-space:nowrap\">Versión 8.</span></small></section>
-<script>window.VERSION=8;window.__falla=t=>{const i=document.getElementById('ini');i.classList.remove('no');document.body.classList.add('oc');i.querySelector('p').textContent=t;const b=document.getElementById('ir');b.disabled=false;b.textContent='Volver a cargar';b.onclick=()=>location.replace(location.pathname+'?r='+Date.now())};
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#0A0908">
+<title>San Pedro 1955 · SS Ciudad Real</title>
+<link rel="preload" href="it600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="port_f.webp" as="image"><link rel="stylesheet" href="visor.css?v=9"></head>
+<body class="oc">
+<svg hidden style="display:none"><defs>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2Z" fill="currentColor"/></symbol>
+<symbol id="i-pausa" viewBox="0 0 24 24"><path d="M7 5h3.4v14H7zM13.600 5H17v14h-3.400z" fill="currentColor"/></symbol>
+<symbol id="i-ant" viewBox="0 0 24 24"><path d="m14.500 5.500-6.500 6.500 6.500 6.500"/></symbol>
+<symbol id="i-sig" viewBox="0 0 24 24"><path d="m9.500 5.500 6.500 6.500-6.500 6.500"/></symbol>
+<symbol id="i-ind" viewBox="0 0 24 24"><path d="M4 6.500h2M4 12h2M4 17.500h2M9.500 6.500H20M9.500 12H20M9.500 17.500H20"/></symbol>
+<symbol id="i-plano" viewBox="0 0 24 24"><path d="M9 4.500 3.500 6.800v12.700L9 17.200l6 2.300 5.500-2.300V4.500L15 6.800 9 4.500Zm0 0v12.700m6-10.400v12.700"/></symbol>
+<symbol id="i-bn" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 0 1 0 16Z" fill="currentColor"/></symbol>
+<symbol id="i-full" viewBox="0 0 24 24"><path d="M9 4.500H4.500V9M15 4.500h4.500V9M9 19.500H4.500V15m10.500 4.500h4.500V15"/></symbol>
+<symbol id="i-ayuda" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.200"/><path d="M9.700 9.700a2.400 2.400 0 1 1 3.500 2.100c-.8.400-1.200.9-1.200 1.700M12 16.300v.1"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+<symbol id="i-comp" viewBox="0 0 24 24"><rect x="3.500" y="5" width="17" height="14" rx="1.500"/><path d="M12 5v14"/></symbol>
+<symbol id="i-voz" viewBox="0 0 24 24"><path d="M4.500 15v-2.500a7.500 7.500 0 0 1 15 0V15"/><rect x="3.700" y="13.500" width="4" height="6.300" rx="1.600"/><rect x="16.300" y="13.500" width="4" height="6.300" rx="1.600"/></symbol>
+<symbol id="i-at" viewBox="0 0 24 24"><path d="M5 12a7 7 0 1 0 2.400-5.300M7.600 3v4h4"/></symbol>
+<symbol id="i-ad" viewBox="0 0 24 24"><path d="M19 12a7 7 0 1 1-2.400-5.300M16.400 3v4h-4"/></symbol>
+<symbol id="i-raya" viewBox="0 0 24 24"><path d="m9 7.500-4.500 4.500L9 16.500M15 7.500l4.500 4.500-4.500 4.500"/></symbol>
+<symbol id="i-libre" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.200"/><path d="m15.200 8.800-1.700 4.700-4.700 1.700 1.700-4.700Z"/></symbol>
+</defs></svg>
+
+<canvas id="c" aria-label="Recorrido en 3D por la iglesia de San Pedro"></canvas><div id="vin"></div>
+
+<header id="cab"><button id="bs" class="lg" aria-label="Volver a la portada"><img src="logo.png" alt="SS Ciudad Real" width="1607" height="293"></button>
+ <div class="seg" role="group" aria-label="Zona"><button data-e="fuera">Por fuera</button><button data-e="dentro">Por dentro</button></div>
+ <nav class="ut"><button id="bv" aria-label="Audioguía automática" aria-pressed="false"><svg><use href="#i-voz"/></svg><span></span></button><button id="bp" aria-label="Plano"><svg><use href="#i-plano"/></svg><span>Plano</span></button><button id="bn" aria-label="Blanco y negro" aria-pressed="false"><svg><use href="#i-bn"/></svg><span>Blanco y negro</span></button><button id="bf" aria-label="Pantalla completa"><svg><use href="#i-full"/></svg><span>Pantalla completa</span></button><button id="bh" aria-label="Ayuda"><svg><use href="#i-ayuda"/></svg><span>Ayuda</span></button></nav></header>
+
+<div id="av" role="status"></div><button id="pu"></button>
+
+<section id="f" aria-live="polite"><h2></h2><p></p><small></small>
+ <div id="gu"><div class="le"></div><div class="ba"><button id="gp" class="r g" aria-label="Pausar"><svg><use href="#i-pausa"/></svg></button><button id="ga" class="r" aria-label="Cinco segundos atrás"><svg><use href="#i-at"/></svg></button><button id="gs" class="r" aria-label="Cinco segundos adelante"><svg><use href="#i-ad"/></svg></button><input type="range" min="0" max="10" step="0.05" value="0" aria-label="Momento de la audioguía"><time></time><button id="gx" class="r" aria-label="Cerrar la audioguía"><svg><use href="#i-x"/></svg></button></div></div>
+ <div class="ac"><button id="esc"><svg><use href="#i-voz"/></svg><span>Escuchar</span><i></i></button><button id="cmp"><img alt=""><span><b>Comparar con la foto</b><i></i></span></button></div></section>
+
+<footer id="pie"><button id="an" class="r" aria-label="Parada anterior"><svg><use href="#i-ant"/></svg></button><button id="br" class="r g" aria-label="Seguir el recorrido"><svg><use href="#i-play"/></svg></button><button id="si" class="r" aria-label="Parada siguiente"><svg><use href="#i-sig"/></svg></button>
+ <div id="li_" aria-label="Capítulos del recorrido"></div><span id="cu"></span><button id="bi"><svg><use href="#i-ind"/></svg><span>Índice</span></button></footer>
+
+<aside id="ind" aria-label="Índice" inert><header><h3>Qué ver</h3><button class="cierra r" aria-label="Cerrar"><svg><use href="#i-x"/></svg></button></header><div class="ls"></div></aside>
+<aside id="m" aria-label="Plano" inert><header><h3>Plano</h3><button class="cierra r" aria-label="Cerrar"><svg><use href="#i-x"/></svg></button></header><div class="sv"></div><p>Toca un número para ir hasta allí.</p></aside>
+<aside id="ayu" aria-label="Ayuda" inert><header><h3>Cómo moverse</h3><button class="cierra r" aria-label="Cerrar"><svg><use href="#i-x"/></svg></button></header>
+ <dl class="ra"><dt>Mirar</dt><dd>Arrastra con el ratón</dd><dt>Caminar</dt><dd>Haz clic en el suelo o usa las flechas</dd><dt>Acercarte</dt><dd>Rueda del ratón</dd><dt>Seguir o parar</dt><dd>Barra espaciadora</dd><dt>Audioguía</dt><dd>Pulsa «Escuchar» en cada parada. Con los auriculares de arriba suena sola</dd></dl>
+ <dl class="ta"><dt>Mirar</dt><dd>Arrastra con un dedo</dd><dt>Caminar</dt><dd>Toca el suelo</dd><dt>Acercarte</dt><dd>Pellizca con dos dedos</dd><dt>Audioguía</dt><dd>Pulsa «Escuchar» en cada parada. Con los auriculares de arriba suena sola</dd></dl>
+ <h4>Qué es real y qué no</h4><p>La iglesia está levantada sobre el plano real, y las alturas, calculadas a partir de las fotos. Los retablos salen de fotografías antiguas y las imágenes, de fotos de las tallas.</p><p>La escalera y el camarín del Nazareno son una recreación de cómo pudieron ser. El retablo del Perpetuo Socorro es inventado: no se conserva foto. Los colores de lo que solo se conoce en blanco y negro son una interpretación. Las flores también son inventadas. El Nazareno y la Soledad llevan la ropa de las fotos actuales.</p></aside>
+
+<section id="z" aria-label="Fotografía antigua"><img alt=""><p></p><button class="cierra r" aria-label="Cerrar la comparación"><svg><use href="#i-x"/></svg></button></section>
+
+<section id="ini"><div class="es"><img class="d3" src="port_a.webp" alt="El altar mayor de San Pedro, en la recreación en 3D" width="2880" height="1800" fetchpriority="high"><img class="ft" src="port_f.webp" alt="El mismo altar en una fotografía antigua" width="1131" height="1800" fetchpriority="high">
+ <div id="raya" role="slider" tabindex="0" aria-label="Comparar la fotografía con la recreación" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><span class="a">Fotografía antigua</span><i><svg><use href="#i-raya"/></svg></i><span class="b">Recreación 3D</span></div></div><div class="fo"></div>
+ <img class="lg" src="logo.png" alt="SS Ciudad Real" width="1607" height="293">
+ <div class="tx"><h1><b>San Pedro</b> <span>1955</span></h1><p>Vuelve a entrar en la iglesia que desapareció con la reforma: el coro, el templete y todos sus retablos.</p>
+ <div class="bo"><button id="ir" disabled><i></i><span>Cargando</span></button><div class="se"><button id="li" disabled><svg><use href="#i-libre"/></svg>Ir por libre</button><button id="pe"><svg><use href="#i-play"/></svg>Ver la película</button></div></div>
+ <small>Hecha con el plano, fotografías antiguas y fotos de las tallas. <button id="mas">Qué es real y qué no</button></small></div></section>
+
+<section id="fin"><h2><b>San Pedro</b> 1955</h2><p>Una recreación en 3D de SS Ciudad Real.</p><div class="bo"><button id="otra">Repetir el recorrido</button><button id="lib">Seguir por libre</button><a href="https://ssciudadreal.es/reportajes/el-otro-san-pedro" target="_blank" rel="noopener">Leer «El otro San Pedro»</a></div><img src="logo.png" alt="SS Ciudad Real" width="1607" height="293"></section>
+<dialog id="cine"><video playsinline controls preload="none" poster="pelicula.webp"></video><button class="cierra r" aria-label="Cerrar la película"><svg><use href="#i-x"/></svg></button></dialog>
+<div id="velo"></div>
+<script>window.VERSION=9;window.__falla=t=>{const i=document.getElementById('ini');i.classList.remove('no');document.body.classList.add('oc');i.querySelector('p').textContent=t;const b=document.getElementById('ir');b.disabled=false;b.querySelector('span').textContent='Volver a cargar';b.onclick=()=>location.replace(location.pathname+'?r='+Date.now())};
 addEventListener('unhandledrejection',e=>__falla('No se ha podido cargar el 3D. Comprueba la conexión y vuelve a intentarlo. ('+String(e.reason&&e.reason.message||e.reason).slice(0,90)+')'));
-fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v>VERSION&&!location.search.includes('v='+j.v))location.replace(location.pathname+'?v='+j.v)}).catch(()=>{})</script><script>(()=>{const c=document.createElement('canvas');if(!c.getContext('webgl2')){const b=document.getElementById('ir');b.textContent='Sin 3D en este navegador';document.querySelector('#ini p').textContent='Este navegador no puede mostrar el 3D. Prueba con otro navegador o activa la aceleración gráfica en sus ajustes.'}})()</script><script type="module" src="visor.js?v=8"></script></body></html>
+fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v>VERSION&&!location.search.includes('v='+j.v))location.replace(location.pathname+'?v='+j.v)}).catch(()=>{});
+(()=>{const c=document.createElement('canvas');if(!c.getContext('webgl2')){document.querySelector('#ir span').textContent='Sin 3D en este navegador';document.querySelector('#ini p').textContent='Este navegador no puede mostrar el 3D. Prueba con otro navegador o activa la aceleración gráfica en sus ajustes.'}})()</script>
+<script type="module" src="visor.js?v=9"></script></body></html>
