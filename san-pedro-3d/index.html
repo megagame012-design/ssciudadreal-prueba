@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#0A0908">
 <title>San Pedro 1955 · SS Ciudad Real</title>
-<link rel="preload" href="it600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="port_f.webp" as="image"><link rel="stylesheet" href="visor.css?v=9"></head>
+<link rel="preload" href="it600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="port_f.webp" as="image"><link rel="stylesheet" href="visor.css?v=10"></head>
 <body class="oc">
 <svg hidden style="display:none"><defs>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2Z" fill="currentColor"/></symbol>
@@ -57,8 +57,8 @@
 <section id="fin"><h2><b>San Pedro</b> 1955</h2><p>Una recreación en 3D de SS Ciudad Real.</p><div class="bo"><button id="otra">Repetir el recorrido</button><button id="lib">Seguir por libre</button><a href="https://ssciudadreal.es/reportajes/el-otro-san-pedro" target="_blank" rel="noopener">Leer «El otro San Pedro»</a></div><img src="logo.png" alt="SS Ciudad Real" width="1607" height="293"></section>
 <dialog id="cine"><video playsinline controls preload="none" poster="pelicula.webp"></video><button class="cierra r" aria-label="Cerrar la película"><svg><use href="#i-x"/></svg></button></dialog>
 <div id="velo"></div>
-<script>window.VERSION=9;window.__falla=t=>{const i=document.getElementById('ini');i.classList.remove('no');document.body.classList.add('oc');i.querySelector('p').textContent=t;const b=document.getElementById('ir');b.disabled=false;b.querySelector('span').textContent='Volver a cargar';b.onclick=()=>location.replace(location.pathname+'?r='+Date.now())};
+<script>window.VERSION=10;window.__falla=t=>{const i=document.getElementById('ini');i.classList.remove('no');document.body.classList.add('oc');i.querySelector('p').textContent=t;const b=document.getElementById('ir');b.disabled=false;b.querySelector('span').textContent='Volver a cargar';b.onclick=()=>location.replace(location.pathname+'?r='+Date.now())};
 addEventListener('unhandledrejection',e=>__falla('No se ha podido cargar el 3D. Comprueba la conexión y vuelve a intentarlo. ('+String(e.reason&&e.reason.message||e.reason).slice(0,90)+')'));
 fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v>VERSION&&!location.search.includes('v='+j.v))location.replace(location.pathname+'?v='+j.v)}).catch(()=>{});
 (()=>{const c=document.createElement('canvas');if(!c.getContext('webgl2')){document.querySelector('#ir span').textContent='Sin 3D en este navegador';document.querySelector('#ini p').textContent='Este navegador no puede mostrar el 3D. Prueba con otro navegador o activa la aceleración gráfica en sus ajustes.'}})()</script>
-<script type="module" src="visor.js?v=9"></script></body></html>
+<script type="module" src="visor.js?v=10"></script></body></html>

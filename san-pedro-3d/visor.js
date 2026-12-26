@@ -1,6 +1,6 @@
-import * as T from './three.js?v=9';
-import {MeshoptDecoder as MD} from './meshopt.js?v=9';
-import {exterior} from './exterior.js?v=9';
+import * as T from './three.js?v=10';
+import {MeshoptDecoder as MD} from './meshopt.js?v=10';
+import {exterior} from './exterior.js?v=10';
 const $=s=>document.querySelector(s),E=.062,W=(X,Y,z=1.62)=>new T.Vector3((X-70)*E,z,(Y-282.5)*E),mob=matchMedia('(max-width:760px)').matches,cv=$('#c');
 const R=new T.WebGLRenderer({canvas:cv,antialias:true,stencil:true,preserveDrawingBuffer:location.hostname=='localhost',powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio,mob?1.75:2));R.toneMapping=T.CustomToneMapping;
 // color de cine: AgX y encima una curva propia para dentro (exposición negativa) y otra para fuera
@@ -9,7 +9,7 @@ T.ShaderChunk.tonemapping_pars_fragment=T.ShaderChunk.tonemapping_pars_fragment.
  float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,mix(1.16,.90,dn));c+=mix(vec3(-.006,.0,.014)*(1.-l),vec3(.0),dn);c+=mix(vec3(.022,.008,-.018)*l,vec3(0.),dn);
  return pow(clamp(c,0.,1.),vec3(2.2));}`);if(!T.ShaderChunk.tonemapping_pars_fragment.includes('float dn='))console.error('curva de color sin aplicar');R.localClippingEnabled=true;
 const cam=new T.PerspectiveCamera(66,1,.08,260);cam.rotation.order='YXZ';let yaw=0,pit=0;
-const VE='?v=9',TL=new T.TextureLoader(),AN=Math.min(8,R.capabilities.getMaxAnisotropy()),hechas={};
+const VE='?v=10',TL=new T.TextureLoader(),AN=Math.min(8,R.capabilities.getMaxAnisotropy()),hechas={};
 const tex=(u,rep,srgb=true)=>hechas[u]??=new Promise((ok,no)=>TL.load(u+VE,t=>{t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;t.anisotropy=AN;if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;ok(t)},undefined,no));
 const ESC={},curva=v=>Math.pow(v,.8)*1.05; // abre un poco las sombras, igual que en el mapa de luz
 // ---------- interior: mallas comprimidas, texturas en proyección triplanar, luz horneada y reflejos
@@ -264,7 +264,7 @@ const au=new Audio();au.preload='none';const voz={on:false,k:null,fin:true,h:0,e
 const mmss=s=>{s=Math.max(0,Math.round(s));return (s/60|0)+':'+String(s%60).padStart(2,'0')},le=$('#gu .le'),ra=$('#gu input');
 const tope=()=>{const c=CAP.find(c=>c.n==voz.k);return Math.max(c?c.g:0,rec.t)};
 function calla(){voz.n++;voz.fin=true;voz.k=null;au.pause();document.body.classList.remove('oyendo')}
-function habla(t){const g=GU[t];if(!g)return calla();const n=++voz.n;voz.k=t;voz.fin=false;voz.esp=0;voz.ct=-1;voz.li=-1;voz.h=tope();le.innerHTML=g[2].map(l=>'<button>'+l[1]+'</button>').join('');[...le.children].forEach((b,i)=>b.onclick=()=>salta(g[2][i][0]+.01));le.scrollTop=0;document.body.classList.add('oyendo');au.src='a/'+g[0]+'.mp3?v=9';ra.max=g[1];au.play().catch(e=>{if(n==voz.n&&e.name!='AbortError'){voz.fin=e.name!='NotAllowedError';if(voz.fin)aviso('No se ha podido cargar el audio');oye()}});oye()}
+function habla(t){const g=GU[t];if(!g)return calla();const n=++voz.n;voz.k=t;voz.fin=false;voz.esp=0;voz.ct=-1;voz.li=-1;voz.h=tope();le.innerHTML=g[2].map(l=>'<button>'+l[1]+'</button>').join('');[...le.children].forEach((b,i)=>b.onclick=()=>salta(g[2][i][0]+.01));le.scrollTop=0;document.body.classList.add('oyendo');au.src='a/'+g[0]+'.mp3?v=10';ra.max=g[1];au.play().catch(e=>{if(n==voz.n&&e.name!='AbortError'){voz.fin=e.name!='NotAllowedError';if(voz.fin)aviso('No se ha podido cargar el audio');oye()}});oye()}
 function salta(s){const g=GU[voz.k];if(!g)return;s=T.MathUtils.clamp(s,0,g[1]-.05);voz.sc=0;if(voz.fin){voz.fin=false;voz.h=tope()}au.currentTime=s;au.play().catch(()=>{});oye()}
 function oye(){const g=GU[voz.k];if(!g)return;const s=voz.fin?g[1]:au.currentTime,on=!voz.fin&&!au.paused;$('#gp use').setAttribute('href',on?'#i-pausa':'#i-play');$('#gp').setAttribute('aria-label',on?'Pausar':'Escuchar');ra.value=s;ra.style.setProperty('--p',s/g[1]);ra.setAttribute('aria-valuetext',mmss(s)+' de '+mmss(g[1]));$('#gu time').textContent=mmss(s)+' / '+mmss(g[1]);
   const i=voz.fin?-1:g[2].findLastIndex(l=>s>=l[0]);if(i!=voz.li||voz.fin){voz.li=i;[...le.children].forEach((b,j)=>{b.classList.toggle('ya',voz.fin||j<i);b.classList.toggle('on',j==i)});if(i>=0&&performance.now()>voz.sc){const b=le.children[i];le.scrollTo({top:b.offsetTop-le.clientHeight*.30,behavior:reducido?'auto':'smooth'})}}}
