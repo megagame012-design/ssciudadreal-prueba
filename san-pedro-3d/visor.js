@@ -1,6 +1,6 @@
-import * as T from './three.js?v=20';
-import {MeshoptDecoder as MD} from './meshopt.js?v=20';
-import {exterior} from './exterior.js?v=20';
+import * as T from './three.js?v=21';
+import {MeshoptDecoder as MD} from './meshopt.js?v=21';
+import {exterior} from './exterior.js?v=21';
 const $=s=>document.querySelector(s),E=.062,W=(X,Y,z=1.62)=>new T.Vector3((X-70)*E,z,(Y-282.5)*E),mob=matchMedia('(max-width:760px)').matches,cv=$('#c');
 const R=new T.WebGLRenderer({canvas:cv,antialias:true,stencil:true,preserveDrawingBuffer:location.hostname=='localhost',powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio,mob?1.75:2));R.toneMapping=T.CustomToneMapping;
 // color de cine: AgX y encima una curva propia para dentro (exposición negativa) y otra para fuera
@@ -9,7 +9,7 @@ T.ShaderChunk.tonemapping_pars_fragment=T.ShaderChunk.tonemapping_pars_fragment.
  float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,mix(1.16,.90,dn));c+=mix(vec3(-.006,.0,.014)*(1.-l),vec3(.0),dn);c+=mix(vec3(.022,.008,-.018)*l,vec3(0.),dn);
  return pow(clamp(c,0.,1.),vec3(2.2));}`);if(!T.ShaderChunk.tonemapping_pars_fragment.includes('float dn='))console.error('curva de color sin aplicar');R.localClippingEnabled=true;
 const cam=new T.PerspectiveCamera(66,1,.08,260);cam.rotation.order='YXZ';let yaw=0,pit=0;
-const VE='?v=20',TL=new T.TextureLoader(),AN=Math.min(8,R.capabilities.getMaxAnisotropy()),hechas={};
+const VE='?v=21',TL=new T.TextureLoader(),AN=Math.min(8,R.capabilities.getMaxAnisotropy()),hechas={};
 const tex=(u,rep,srgb=true)=>hechas[u]??=new Promise((ok,no)=>TL.load(u+VE,t=>{t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;t.anisotropy=AN;if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;ok(t)},undefined,no));
 const ESC={},curva=v=>Math.pow(v,.8)*1.05; // abre un poco las sombras, igual que en el mapa de luz
 // ---------- interior: mallas comprimidas, texturas en proyección triplanar, luz horneada y reflejos
@@ -44,7 +44,7 @@ function geo(g,bf,b0){const V=new Uint8Array(g.n*16),I=new Uint8Array(g.t*12);MD
   const id=new Uint32Array(I.buffer);G.setIndex(new T.BufferAttribute(g.n<65536?new Uint16Array(id):id,1));return G}
 const DEC='float vq=floor(lz*65535.+.5),tq=mod(vq,32.)/31.,Lq=floor(vq/32.)/2047.;Lq*=Lq*8.;vLz=Lq*vec3(1.,1.-.42*tq,1.-tq);';
 // ---------- imágenes y flores: su foto como textura, relieve fino y luz horneada
-const RUG={globo:.16,pe2_piel:.46,bm2_piel:.42,mil_piel:.44,mil_oro:.36,mil_mano:.42,cai_tunica:.66,cai_manga:.66,sol_manto:.74,sol_cara:.38,jarron:.35,roca_t:.92,talla:.44,pelo_t:.5,madera_t:.6,sello:.20,estacion:.42,socorro:.5,dosel:.8,naz:.62,naz_esp:.42,naz_cruz:.8,naz_manos:.42,naz_pie:.33,naz_pie2:.36,naz_roca:.40,naz_pot:.30,soledad:.55,forro:.7,coca_ret:.62,coca_port:.85,coca_arco:.85,coca_urna:.38,coca_yacente:.36,coca_la1:.35,coca_la2:.35,perdon:.38,buena:.40,mila:.46,rita:.42,teres:.5,jose:.40,am_pereda:.42,am_rel:.8,am_st1:.7,am_st2:.7,am_nino1:.72,am_nino2:.72,am_b1:.75,am_b2:.75,am_ang1:.6,am_ang2:.6,am_cora:.48,am_virg:.46};
+const RUG={globo:.16,pe2_piel:.46,bm2_piel:.42,mil_piel:.44,mil_oro:.36,mil_mano:.42,cai_tunica:.66,cai_manga:.66,sol_cuerpo:.62,sol_manos:.42,jarron:.35,roca_t:.92,talla:.44,pelo_t:.5,madera_t:.6,sello:.20,estacion:.42,socorro:.5,dosel:.8,naz:.62,naz_esp:.42,naz_cruz:.8,naz_manos:.42,naz_pie:.33,naz_pie2:.36,naz_roca:.40,naz_pot:.30,soledad:.55,forro:.7,coca_ret:.62,coca_port:.85,coca_arco:.85,coca_urna:.38,coca_yacente:.36,coca_la1:.35,coca_la2:.35,perdon:.38,buena:.40,mila:.46,rita:.42,teres:.5,jose:.40,am_pereda:.42,am_rel:.8,am_st1:.7,am_st2:.7,am_nino1:.72,am_nino2:.72,am_b1:.75,am_b2:.75,am_ang1:.6,am_ang2:.6,am_cora:.48,am_virg:.46};
 function matImagen(k,t){const w=t?t.image.width:1,m=new T.MeshStandardMaterial({map:t||null,vertexColors:!t,roughness:RUG[k]??(t?.5:.62),metalness:0,side:T.DoubleSide});const tela=['naz','cai_tunica','cai_manga'].includes(k);
   m.onBeforeCompile=h=>{h.uniforms.kL=luzU;h.vertexShader='attribute float lz;varying vec3 vLz;\n'+h.vertexShader.replace('#include <worldpos_vertex>','#include <worldpos_vertex>\n'+DEC);
     h.fragmentShader='varying vec3 vLz;uniform float kL;float aQ='+(!t&&k=='naz_pot'?'.95':'0.')+';\n'+h.fragmentShader
@@ -147,7 +147,7 @@ dentro:[
  {t:'El retablo de Loreto',x:'Alabastro del siglo XV, con escenas de la vida de la Virgen. El hueco del centro está vacío a propósito: la Virgen se perdió en 1936 y no hubo otra hasta 1967. En el suelo, las lápidas de los padres del chantre.',f:F('iglesia_13','El retablo en los años 30, con la Virgen perdida'),p:N3(23.9,-14.55),l:N3(27,-15.6,3.05)},
  {n:7,t:'San José',x:'De Santiago Costa, 1942. A los lados, San Antonio de Padua y San Cayetano. El retablo sigue en la iglesia.',f:F('santos_1','El retablo de San José'),p:N3(24.55,7.4),l:N3(24.55,11.2,2.75)},
  {n:8,t:'Perpetuo Socorro',x:'Con San Cosme y San Damián. No tenemos ninguna foto en la que se vea entero, así que no sabemos cómo era.',f:null,e:'Este retablo es inventado. Por eso se ve transparente: está aquí solo para señalar su sitio. El icono es una reproducción del original de Roma (RufflesDeQueijo, Wikimedia Commons, CC BY-SA 4.0).',p:W(343,186),l:W(343,101,2.5)},
- {n:9,t:'La Soledad',x:'El último retablo de la nave, a los pies. La imagen es de Marco Pérez, de 1946.',f:F('soledad2_6','La Virgen en su retablo'),e:'Va vestida como en la foto antigua. El rostro sale de una foto actual.',p:N3(2.35,8.5),l:N3(2.3,11.2,2.1)},
+ {n:9,t:'La Soledad',x:'El último retablo de la nave, a los pies. La imagen es de Marco Pérez, de 1946.',f:F('soledad2_6','La Virgen en su retablo'),e:'Va vestida como en la foto antigua. El rostro y la ropa salen de fotos actuales.',p:N3(2.35,8.5),l:N3(2.3,11.2,2.1)},
  {n:10,t:'Templete de la Guía',x:'Suelto en mitad de la nave. En 1955 lo ocupaba la Virgen del Mayor Dolor.',f:F('guia_3','El templete y el coro, antes de 1936'),p:N3(12.0,-.2),l:N3(8.5,-.2,3.2)},
  {n:11,t:'El coro',x:'El Cristo de la Buena Muerte lo presidía, delante de la Puerta del Perdón.',f:F('silencio2_2','En su primer altar, presidiendo el coro'),p:N3(3.15,-1.0),l:N3(.3,-.2,1.95)},
  {t:'El púlpito',x:'Desde aquí se predicaba, con el tornavoz encima para que la voz llegara a toda la iglesia.',f:F('naves_2','Lado sur, con la Milagrosa a la izquierda'),p:N3(16.9,.02),l:W(412,340,2.9)}]};
@@ -278,7 +278,7 @@ const au=new Audio();au.preload='none';const voz={on:false,k:null,fin:true,h:0,e
 const mmss=s=>{s=Math.max(0,Math.round(s));return (s/60|0)+':'+String(s%60).padStart(2,'0')},le=$('#gu .le'),ra=$('#gu input');
 const tope=()=>{const c=CAP.find(c=>c.n==voz.k);return Math.max(c?c.g:0,rec.t)};
 function calla(){voz.n++;voz.fin=true;voz.k=null;au.pause();document.body.classList.remove('oyendo')}
-function habla(t){const g=GU[t];if(!g)return calla();const n=++voz.n;voz.k=t;voz.fin=false;voz.esp=0;voz.ct=-1;voz.li=-1;voz.h=tope();le.innerHTML=g[2].map(l=>'<button>'+l[1]+'</button>').join('');[...le.children].forEach((b,i)=>b.onclick=()=>salta(g[2][i][0]+.01));le.scrollTop=0;document.body.classList.add('oyendo');au.src='a/'+g[0]+'.mp3?v=20';ra.max=g[1];au.play().catch(e=>{if(n==voz.n&&e.name!='AbortError'){voz.fin=e.name!='NotAllowedError';if(voz.fin)aviso('No se ha podido cargar el audio');oye()}});oye()}
+function habla(t){const g=GU[t];if(!g)return calla();const n=++voz.n;voz.k=t;voz.fin=false;voz.esp=0;voz.ct=-1;voz.li=-1;voz.h=tope();le.innerHTML=g[2].map(l=>'<button>'+l[1]+'</button>').join('');[...le.children].forEach((b,i)=>b.onclick=()=>salta(g[2][i][0]+.01));le.scrollTop=0;document.body.classList.add('oyendo');au.src='a/'+g[0]+'.mp3?v=21';ra.max=g[1];au.play().catch(e=>{if(n==voz.n&&e.name!='AbortError'){voz.fin=e.name!='NotAllowedError';if(voz.fin)aviso('No se ha podido cargar el audio');oye()}});oye()}
 function salta(s){const g=GU[voz.k];if(!g)return;s=T.MathUtils.clamp(s,0,g[1]-.05);voz.sc=0;if(voz.fin){voz.fin=false;voz.h=tope()}au.currentTime=s;au.play().catch(()=>{});oye()}
 function oye(){const g=GU[voz.k];if(!g)return;const s=voz.fin?g[1]:au.currentTime,on=!voz.fin&&!au.paused;$('#gp use').setAttribute('href',on?'#i-pausa':'#i-play');$('#gp').setAttribute('aria-label',on?'Pausar':'Escuchar');ra.value=s;ra.style.setProperty('--p',s/g[1]);ra.setAttribute('aria-valuetext',mmss(s)+' de '+mmss(g[1]));$('#gu time').textContent=mmss(s)+' / '+mmss(g[1]);
   const i=voz.fin?-1:g[2].findLastIndex(l=>s>=l[0]);if(i!=voz.li||voz.fin){voz.li=i;[...le.children].forEach((b,j)=>{b.classList.toggle('ya',voz.fin||j<i);b.classList.toggle('on',j==i)});if(i>=0&&performance.now()>voz.sc){const b=le.children[i];le.scrollTo({top:b.offsetTop-le.clientHeight*.30,behavior:reducido?'auto':'smooth'})}}}
@@ -291,7 +291,7 @@ $('#bv').onclick=()=>{voz.on=!voz.on;try{localStorage.setItem('sp55voz',voz.on?'
 function pausa(){if(rec.on){para();au.pause()}else sigue()}
 let vis=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){vis=!voz.fin&&!au.paused;if(rec.on)au.pause()}else if(vis&&rec.on)au.play().catch(()=>{})});
 // película
-$('#pe').onclick=()=>{const v=$('#cine video');if(!v.src)v.src='pelicula.mp4?v=20';if(rec.on)para();calla();$('#cine').showModal();v.play().catch(()=>{})};const fcine=()=>{$('#cine video').pause();$('#cine').close()};$('#cine .cierra').onclick=fcine;$('#cine').addEventListener('close',()=>$('#cine video').pause());$('#cine').onclick=e=>{if(e.target.id=='cine')fcine()};
+$('#pe').onclick=()=>{const v=$('#cine video');if(!v.src)v.src='pelicula.mp4?v=21';if(rec.on)para();calla();$('#cine').showModal();v.play().catch(()=>{})};const fcine=()=>{$('#cine video').pause();$('#cine').close()};$('#cine .cierra').onclick=fcine;$('#cine').addEventListener('close',()=>$('#cine video').pause());$('#cine').onclick=e=>{if(e.target.id=='cine')fcine()};
 // ---------- plano
 fetch('plano.svg').then(r=>r.text()).then(t=>{t=t.replaceAll('#46192f','@').replaceAll('#fff','#17140F').replaceAll('@','#F6F2EA').replaceAll('#b0568a','#E3C36A').replaceAll('#d3b7cb','#8d8373').replaceAll('Hk,sans-serif','It,sans-serif');$('#m .sv').innerHTML=t;document.querySelectorAll('#m .n').forEach(c=>c.onclick=()=>{para();const i=PAR.dentro.findIndex(s=>s.n==c.dataset.n);esc=='dentro'?va(i):cambia('dentro',i);if(innerWidth<900)panel()});ficha()});
 // ---------- bucle
