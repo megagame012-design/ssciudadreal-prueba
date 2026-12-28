@@ -2,7 +2,7 @@
 <html lang="es"><head><meta charset="utf-8"><meta http-equiv="Cache-Control" content="no-cache">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><meta name="theme-color" content="#0A0908">
 <title>San Pedro 1955 · SS Ciudad Real</title>
-<link rel="preload" href="it600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="port_f.webp" as="image"><link rel="stylesheet" href="visor.css?v=15"></head>
+<link rel="preload" href="it600.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="port_f.webp" as="image"><link rel="stylesheet" href="visor.css?v=16"></head>
 <body class="oc">
 <svg hidden style="display:none"><defs>
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6a.8.8 0 0 0 1.2.7l11-6.8a.8.8 0 0 0 0-1.4l-11-6.8A.8.8 0 0 0 8 5.2Z" fill="currentColor"/></symbol>
@@ -44,7 +44,7 @@
 <aside id="ayu" aria-label="Ayuda" inert><header><h3>Cómo moverse</h3><button class="cierra r" aria-label="Cerrar"><svg><use href="#i-x"/></svg></button></header>
  <dl class="ra"><dt>Mirar</dt><dd>Arrastra con el ratón</dd><dt>Caminar</dt><dd>Haz clic en el suelo o usa las flechas</dd><dt>Acercarte</dt><dd>Rueda del ratón</dd><dt>Seguir o parar</dt><dd>Barra espaciadora</dd><dt>Audioguía</dt><dd>Pulsa «Escuchar» en cada parada. Con los auriculares de arriba suena sola</dd></dl>
  <dl class="ta"><dt>Mirar</dt><dd>Arrastra con un dedo</dd><dt>Caminar</dt><dd>Toca el suelo</dd><dt>Acercarte</dt><dd>Pellizca con dos dedos</dd><dt>Audioguía</dt><dd>Pulsa «Escuchar» en cada parada. Con los auriculares de arriba suena sola</dd></dl>
- <h4>Qué es real y qué no</h4><p>La iglesia está levantada sobre el plano real, y las alturas, calculadas a partir de las fotos. Los retablos salen de fotografías antiguas y las imágenes, de fotos de las tallas.</p><p>La escalera y el camarín del Nazareno son una recreación de cómo pudieron ser. El retablo del Perpetuo Socorro es inventado: no se conserva foto. Los colores de lo que solo se conoce en blanco y negro son una interpretación. Las flores también son inventadas. El Nazareno y la Soledad llevan la ropa de las fotos actuales.</p></aside>
+ <h4>Qué es real y qué no</h4><p>La iglesia está levantada sobre el plano real, y las alturas, calculadas a partir de las fotos. Los retablos salen de fotografías antiguas y las imágenes, de fotos de las tallas.</p><p>La escalera y el camarín del Nazareno son una recreación de cómo pudieron ser. El retablo del Perpetuo Socorro es inventado y por eso se ve transparente: no hay ninguna foto en la que salga entero. Tampoco se sabe dónde estaban el Huerto y el Encuentro, así que no los hemos puesto. Los colores de lo que solo se conoce en blanco y negro son una interpretación. Las flores también son inventadas. El Nazareno y Jesús Caído llevan la ropa de las fotos actuales; la Soledad, la de su foto antigua. Lo que ninguna foto enseña de las imágenes, como la espalda de los Cristos y de la Milagrosa, lo hemos completado nosotros.</p></aside>
 
 <section id="z" aria-label="Fotografía antigua"><img alt=""><p></p><button class="cierra r" aria-label="Cerrar la comparación"><svg><use href="#i-x"/></svg></button></section>
 
@@ -58,8 +58,8 @@
 <section id="fin"><h2><b>San Pedro</b> 1955</h2><p>Una recreación en 3D de SS Ciudad Real.</p><div class="bo"><button id="otra">Repetir el recorrido</button><button id="lib">Seguir por libre</button><a href="https://ssciudadreal.es/reportajes/el-otro-san-pedro" target="_blank" rel="noopener">Leer «El otro San Pedro»</a></div><img src="logo.png" alt="SS Ciudad Real" width="1607" height="293"></section>
 <dialog id="cine"><video playsinline controls preload="none" poster="pelicula.webp"></video><button class="cierra r" aria-label="Cerrar la película"><svg><use href="#i-x"/></svg></button></dialog>
 <div id="velo"></div>
-<script>window.VERSION=15;window.__falla=t=>{const i=document.getElementById('ini');i.classList.remove('no');document.body.classList.add('oc');i.querySelector('p').textContent=t;const b=document.getElementById('ir');b.disabled=false;b.querySelector('span').textContent='Volver a cargar';b.onclick=()=>location.replace(location.pathname+'?r='+Date.now())};
+<script>window.VERSION=16;window.__falla=t=>{const i=document.getElementById('ini');i.classList.remove('no');document.body.classList.add('oc');i.querySelector('p').textContent=t;const b=document.getElementById('ir');b.disabled=false;b.querySelector('span').textContent='Volver a cargar';b.onclick=()=>location.replace(location.pathname+'?r='+Date.now())};
 addEventListener('unhandledrejection',e=>__falla('No se ha podido cargar el 3D. Comprueba la conexión y vuelve a intentarlo. ('+String(e.reason&&e.reason.message||e.reason).slice(0,90)+')'));
 fetch('version.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.json()).then(j=>{if(j.v>VERSION&&!location.search.includes('v='+j.v))location.replace(location.pathname+'?v='+j.v)}).catch(()=>{});
 (()=>{const c=document.createElement('canvas');if(!c.getContext('webgl2')){document.querySelector('#ir span').textContent='Sin 3D en este navegador';document.querySelector('#ini p').textContent='Este navegador no puede mostrar el 3D. Prueba con otro navegador o activa la aceleración gráfica en sus ajustes.'}})()</script>
-<script type="module" src="visor.js?v=15"></script></body></html>
+<script type="module" src="visor.js?v=16"></script></body></html>
