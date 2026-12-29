@@ -11,6 +11,7 @@ import { profileBtn } from './common.js';
 import { nextCitas, TIPOS } from './ensayos.js';
 import { cambiosFeature } from './cambios.js';
 import { reportajesFeature } from './reportajes.js';
+import { SP_PORTADA, sanPedroHero, sanPedroCard } from './sanpedro.js';
 
 const now = () => new Date();
 const dateOverline = () => { const d = now(); return `${WEEKDAYS[d.getDay()]} ${d.getDate()} de ${MONTHS[d.getMonth()]}`.toUpperCase(); };
@@ -39,7 +40,7 @@ function cofradePanel(){
   const rest = list.filter(x => x !== big).slice(0, 3), e = big.e, t = timeOf(e);
   const days = evDates(e).filter(d => d >= big.d), multi = days.length > 1;
   const when = multi ? `${days.map(x => parseISO(x).getDate()).join(', ').replace(/, (\d+)$/, ' y $1')} de ${MONTHS[parseISO(days[0]).getMonth()]}` : `${cap(WEEKDAYS[parseISO(big.d).getDay()])}, ${parseISO(big.d).getDate()} de ${MONTHS[parseISO(big.d).getMonth()]}`;
-  return `<button type="button" class="hx-feat" data-ev="${e.id}|${big.d}">
+  return `<button type="button" class="hx-feat${e.cartel ? ' de-cartel' : ''}" data-ev="${e.id}|${big.d}">
       <span class="hx-feat-ph ph">${evPhoto(e) ? img(evPhoto(e), 900, { ws:[480, 900], sizes:'(min-width:1000px) 560px, 92vw', pos:e.imagePos || '50% 25%' }) : ''}</span>
       <span class="hx-feat-when">${inDays(big.d)}</span>
       <span class="hx-feat-tx"><small>${esc(typeName(e.type, e))}${e.hermandad ? ` · ${esc(hermShort(e.hermandad))}` : ''}</small><b>${esc(e.title)}</b>
@@ -98,13 +99,14 @@ register('/hoy', 'hoy', () => {
   const prevPascua = easter(P.y - 1);
   const facts = [xmas && toXmas > 0 ? { over:'Navidad', pre:'para la', n:toXmas, when:`${WEEKDAYS[xmasD.getDay()].slice(0, 3)} · 25 dic`, p:prog(advStart, xmasD) } : null,
     P.live ? null : { over:'Domingo de Pasión', pre:'para el', n:P.d, when:`${WEEKDAYS[P.meta.getDay()].slice(0, 3)} · ${P.meta.getDate()} ${MONTHS[P.meta.getMonth()].slice(0, 3)} ${P.y}`, p:prog(prevPascua, P.meta) }].filter(Boolean);
-  const ora = ORACIONES[md];
+  const ora = NA_DAY ? null : ORACIONES[md];
   const amb = xmas ? (toXmas > 0 ? 'adviento' : 'navidad') : TODAY >= ceni && TODAY < toISO(pas) ? 'cuaresma' : 'ordinario';
   const news = NOTICIAS.slice(0, 3);
   let agMode = 'cofrade';
+  const cuentas = facts.length ? `<dl class="hx-cd3">${facts.map(f => `<div><dd class="tnum">${f.n}</dd><dt><small>${f.n === 1 ? 'día' : 'días'} ${f.pre}</small>${f.over}</dt></div>`).join('')}</dl>` : '';
 
   const content = `
-    ${inma ? inmaHero(toXmas) : `<header class="home-hero hx-hero">
+    ${NA_DAY ? naviHero() : inma ? inmaHero(toXmas) : SP_PORTADA ? sanPedroHero(profileBtn().replace('class="avatar"', 'class="avatar hx-set"'), dateOverline(), cuentas) : `<header class="home-hero hx-hero">
       <span class="hh-bg" aria-hidden="true" style="background-image:url(${por.f}-bg.jpg)${por.pos ? `;background-position:${por.pos}` : ''}"></span>
       <picture class="hh-photo"><img src="${por.f}.jpg" srcset="${por.f}-640.jpg 600w, ${por.f}.jpg 1200w" sizes="100vw" alt="${por.alt}"${por.pos ? ` style="object-position:${por.pos}"` : ''} width="768" height="1024" fetchpriority="high" decoding="async"></picture>
       ${profileBtn().replace('class="avatar"', 'class="avatar hx-set"')}
@@ -116,13 +118,14 @@ register('/hoy', 'hoy', () => {
         </div>
         <div class="hh-bot">
           <p class="hh-quote">La idea no es grabar, es sentir.</p>
-          ${facts.length ? `<dl class="hx-cd3">${facts.map(f => `<div><dd class="tnum">${f.n}</dd><dt><small>${f.n === 1 ? 'día' : 'días'} ${f.pre}</small>${f.over}</dt></div>`).join('')}</dl>` : ''}
+          ${cuentas}
         </div>
       </div>
     </header>`}
-    ${inma ? inmaPrayer() : ''}
+    ${NA_DAY ? naviGloria() : inma ? inmaPrayer() : ''}
     <div class="hx">
       ${ora ? `<section class="hx-sec hx-prayer"><div class="prayer selectable"><p class="overline">Oración · ${ora[0]}</p>${ora[1].map(p => `<p>${p}</p>`).join('')}<p class="amen">Amén.</p></div></section>` : ''}
+      ${SP_PORTADA && !NA_DAY && !inma ? '' : `<section class="hx-sec hx-sp">${sanPedroCard()}</section>`}
       <section class="hx-sec hx-rep">
         ${head('Reportajes', 'Para leer con calma')}
         ${reportajesFeature()}
@@ -159,11 +162,16 @@ register('/hoy', 'hoy', () => {
       if (pic) pic.style.transform = yy < 0 ? `scale(${1 + -yy / 600})` : `translateY(${yy * 0.3}px)`;
       nav.style.transform = yy > 0 ? `translateY(${-yy}px)` : '';   // el logo se va con la página
     }, { passive:true });
-    const inPr = $('.in-prayer', s.el);
+    const inPr = $('.in-prayer, .na-pr', s.el);
     if (inPr) {
       if ('IntersectionObserver' in window) { const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { inPr.classList.add('is-in'); io.disconnect(); } }, { root:s.scroller, threshold:.12 }); io.observe(inPr); }
       else inPr.classList.add('is-in');
     }
+    // Navidad: el suelo del cuadro sigue por detrás de la oración hasta la primera tarjeta de la agenda
+    const naArt = $('.na-art', s.el);
+    if (naArt) { const llega = () => { const f = $('.hx-ag', s.el); if (!f || !f.offsetHeight) return; const c = f.querySelector('.hx-feat') || f;
+        naArt.style.height = Math.round(c.getBoundingClientRect().bottom - hero.getBoundingClientRect().top + 170) + 'px'; };
+      llega(); requestAnimationFrame(llega); setTimeout(llega, 1200); if ('ResizeObserver' in window) new ResizeObserver(llega).observe(s.el); }
     const ag = $('[data-hx-ag]', s.el), seg = $('.hx-seg', s.el);
     s.el.addEventListener('click', e => {
       const m = e.target.closest('[data-agm]');
@@ -176,6 +184,68 @@ register('/hoy', 'hoy', () => {
   } });
 });
 
+
+/* ---------- 24, 25 y 26 de diciembre · Navidad ----------
+   Esos tres días toda la web toma los colores del cuadro (html.dia-navidad), entre la nieve caen copos dorados y la
+   portada de Hoy es la «Adoración de los pastores» de Maíno por capas (img/navidad-especial): la noche se abre desde el
+   Niño, cada grupo de figuras entra hasta su sitio exacto en el cuadro, los ángeles aparecen con la luz, sin moverse, y «Feliz Navidad» queda entre
+   el cielo y ellos. cielo-2.webp completa el cuadro por arriba; escena.webp es el fondo sin figuras y, debajo, la continuación del suelo, donde va la oración.
+   El 27 todo vuelve solo a lo normal. */
+const NA_MD = TODAY.slice(5), NA_DAY = ['12-24', '12-25', '12-26'].includes(NA_MD);
+if (NA_DAY) document.documentElement.classList.add('dia-navidad');
+const NA_DIAS = {
+  '12-24': ['Nochebuena', 'Hoy, en la ciudad de David, os ha nacido un Salvador, el Mesías, el Señor.', 'Lucas 2, 11'],
+  '12-25': ['Natividad del Señor', 'Y el Verbo se hizo carne y habitó entre nosotros.', 'Juan 1, 14'],
+  '12-26': ['Octava de Navidad', 'María conservaba todas estas cosas, meditándolas en su corazón.', 'Lucas 2, 19']
+};
+function naviHero(){
+  const [dia, frase, cita] = NA_DIAS[NA_MD], d = now(), I = 'img/navidad-especial/';
+  return `<header class="home-hero is-navi">
+      <div class="na-art"><span class="na-suelo" aria-hidden="true"></span><span class="na-fill" aria-hidden="true"></span>
+        <div class="na-stage">
+          <div class="na-capa">
+          <img class="na-cielo" src="${I}cielo-2.webp" alt="" width="1103" height="851" decoding="async" fetchpriority="high">
+          <img class="na-base" src="${I}escena.webp" alt="La Adoración de los pastores, de Juan Bautista Maíno: la Virgen, san José y los pastores ante el Niño, con los ángeles en el cielo" width="1103" height="4476" decoding="async" fetchpriority="high">
+          <img class="na-f na-animales" src="${I}animales.webp" alt="" style="left:66.002%;top:12.489%;width:33.998%" width="375" height="346" decoding="async">
+          <img class="na-f na-virgen" src="${I}virgen.webp" alt="" style="left:40.798%;top:15.215%;width:59.202%" width="653" height="801" decoding="async">
+          <img class="na-f na-pastor" src="${I}pastor.webp" alt="" style="left:2.357%;top:15.215%;width:48.595%" width="536" height="700" decoding="async">
+          <img class="na-f na-poste" src="${I}poste.webp" alt="" style="left:16.772%;top:12.958%;width:9.519%" width="105" height="745" decoding="async">
+          <img class="na-f na-flauta" src="${I}flautista.webp" alt="" style="left:0.000%;top:26.095%;width:45.603%" width="503" height="658" decoding="async">
+          <img class="na-f na-cordero" src="${I}cordero.webp" alt="" style="left:23.391%;top:29.468%;width:76.065%" width="839" height="651" decoding="async">
+          <img class="na-f na-perro" src="${I}perro.webp" alt="" style="left:41.795%;top:39.343%;width:20.762%" width="229" height="208" decoding="async">
+          <span class="na-noche" aria-hidden="true"></span><span class="na-luz" aria-hidden="true"></span>
+          </div>
+          <h1 class="na-title"><img src="${I}feliz-navidad.webp" alt="Feliz Navidad" width="1400" height="220" decoding="async" fetchpriority="high"></h1>
+          <span class="na-angs" style="left:0;top:-0.894%;width:100%"><img class="na-ang" src="${I}angeles-3.webp" alt="" width="1103" height="752" decoding="async"></span>
+        </div></div>
+      <div class="na-bot">
+        <p class="na-over">${dia} <span>${WEEKDAYS[d.getDay()]}, ${d.getDate()} de ${MONTHS[d.getMonth()]}</span></p>
+        <p class="na-frase">${frase}</p><p class="na-cita">${cita}</p>
+      </div>
+    </header>`;
+}
+const NA_ORACION = [
+  'Niño Dios, que en la noche de Belén quisiste nacer pobre y sin posada, nace también hoy en nuestra casa y en nuestro corazón.',
+  'Tú, que eres la Luz que no se apaga, alumbra a los que caminan a oscuras: a los enfermos, a los que están solos y a los que estos días echan de menos a alguien en la mesa.',
+  'Danos la fe de los pastores, que lo dejaron todo para ir a verte, y la humildad de san José, que supo callar y confiar.',
+  'Danos la ternura de María, tu Madre, que te envolvió en pañales y guardó todas estas cosas en su corazón.',
+  'Bendice a Ciudad Real, a sus hermandades y a sus familias. Que quienes te llevamos sobre los hombros en primavera sepamos llevarte cada día en la vida.',
+  'Acoge en tu gloria a los que ya no están con nosotros, y haz que un día celebremos todos juntos la Navidad que no termina.',
+  'Tú, que vives y reinas por los siglos de los siglos.'
+];
+function naviGloria(){
+  const v = NA_ORACION; let n = 0;
+  return `<section class="na-gl" aria-label="Oración de Navidad">
+      <div class="na-pr selectable">
+        <img class="na-rot rv" style="--i:0" src="img/navidad-especial/gloria.webp" alt="Gloria a Dios en el cielo." width="1400" height="207" loading="lazy" decoding="async">
+        ${v.map(p => `<p class="na-v rv" style="--i:${(n += 2)}">${p}</p>`).join('')}
+        <p class="na-amen rv" style="--i:${(n += 2)}">Amén.</p>
+        <img class="na-rot is-paz rv" style="--i:${(n += 4)}" src="img/navidad-especial/paz.webp" alt="Y en la tierra, paz" width="1400" height="231" loading="lazy" decoding="async">
+        <p class="na-firma rv" style="--i:${(n += 3)}">SS Ciudad Real os desea una feliz y santa Navidad.</p>
+        <p class="na-ia rv" style="--i:${(n += 1)}">«Adoración de los pastores», Juan Bautista Maíno. Museo Nacional del Prado. El fondo sin figuras y las ampliaciones de arriba y de abajo son una recreación con inteligencia artificial.</p>
+      </div>
+    </section>`;
+}
 
 /* ---------- 8 y 9 de diciembre · Inmaculada Concepción ----------
    Esos dos días toda la web toma un fondo vivo de azules claros, rosas y blancos (html.dia-inma), no nieva y la

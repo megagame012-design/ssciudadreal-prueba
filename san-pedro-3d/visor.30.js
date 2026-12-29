@@ -1,6 +1,6 @@
-import * as T from './three.js?v=29';
-import {MeshoptDecoder as MD} from './meshopt.js?v=29';
-import {exterior} from './exterior.js?v=29';
+import * as T from './three.js';
+import {MeshoptDecoder as MD} from './meshopt.js';
+import {exterior} from './exterior.30.js';
 const $=s=>document.querySelector(s),E=.062,W=(X,Y,z=1.62)=>new T.Vector3((X-70)*E,z,(Y-282.5)*E),mob=matchMedia('(max-width:760px)').matches,cv=$('#c');
 const R=new T.WebGLRenderer({canvas:cv,antialias:true,stencil:true,preserveDrawingBuffer:location.hostname=='localhost',powerPreference:'high-performance'});R.toneMapping=T.CustomToneMapping;
 // color de cine: AgX y encima una curva propia para dentro (exposición negativa) y otra para fuera
@@ -9,7 +9,7 @@ T.ShaderChunk.tonemapping_pars_fragment=T.ShaderChunk.tonemapping_pars_fragment.
  float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,mix(1.16,.90,dn));c+=mix(vec3(-.006,.0,.014)*(1.-l),vec3(.0),dn);c+=mix(vec3(.022,.008,-.018)*l,vec3(0.),dn);
  return pow(clamp(c,0.,1.),vec3(2.2));}`);if(!T.ShaderChunk.tonemapping_pars_fragment.includes('float dn='))console.error('curva de color sin aplicar');R.localClippingEnabled=true;
 const cam=new T.PerspectiveCamera(66,1,.08,260);cam.rotation.order='YXZ';let yaw=0,pit=0;
-const VE='?v=29',TL=new T.TextureLoader(),AN=Math.min(8,R.capabilities.getMaxAnisotropy()),hechas={};
+const VE='?v=30',TL=new T.TextureLoader(),AN=Math.min(8,R.capabilities.getMaxAnisotropy()),hechas={};
 const tex=(u,rep,srgb=true)=>hechas[u]??=new Promise((ok,no)=>{carga.n++;TL.load(u+VE,t=>{carga.h++;pinta_();t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;t.anisotropy=AN;if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;ok(t)},undefined,no)});
 // progreso real de la portada: lo descargado, las texturas y la preparación de la gráfica
 const carga={b:0,n:0,h:0,g:0},pinta_=()=>$('#ir').style.setProperty('--p',(.35*carga.b+.45*Math.min(1,carga.h/Math.max(38,carga.n))+.2*carga.g).toFixed(3)),respira=()=>new Promise(k=>setTimeout(k,0));let tr_=0;const cede=async()=>{if(performance.now()-tr_>10){await respira();tr_=performance.now()}};
@@ -287,7 +287,10 @@ $('#mq').onclick=$('#f h2').onclick=$('#f>p').onclick=()=>{if(innerWidth<=900&&!
 const PNL={bi:'#ind',bp:'#m',bh:'#ayu'};function panel(q){for(const k in PNL){const p=$(PNL[k]),o=PNL[k]==q&&!p.classList.contains('si');p.classList.toggle('si',o);p.inert=!o;$('#'+k).classList.toggle('on',o);}}
 for(const k in PNL)$('#'+k).onclick=()=>panel(PNL[k]);$('#mas').onclick=()=>{panel('#ayu');$('#ayu').style.zIndex=13};document.querySelectorAll('aside .cierra').forEach(b=>b.onclick=()=>{panel();$('#ayu').style.zIndex=''});
 $('#bn').onclick=e=>{const o=cv.classList.toggle('bn');$('#bn').classList.toggle('on',o);$('#bn').setAttribute('aria-pressed',o)};
-const pc=document.documentElement;if(!pc.requestFullscreen)$('#bf').style.display='none';$('#bf').onclick=()=>document.fullscreenElement?document.exitFullscreen():pc.requestFullscreen().catch(()=>{});
+// pantalla completa (el iPhone no la permite en páginas: ahí no se enseña el botón) y salida a la web
+const pc=document.documentElement,puedeF=(document.fullscreenEnabled||document.webkitFullscreenEnabled)&&(pc.requestFullscreen||pc.webkitRequestFullscreen),full=()=>{const d=document;if(d.fullscreenElement||d.webkitFullscreenElement)(d.exitFullscreen||d.webkitExitFullscreen).call(d);else{const p=(pc.requestFullscreen||pc.webkitRequestFullscreen).call(pc);p&&p.catch&&p.catch(()=>{})}};
+for(const b of [$('#bf'),$('[data-full]')]){if(!puedeF)b.style.display='none';b.onclick=full}
+for(const b of [$('#bx'),$('[data-salir]')])b.onclick=()=>{calla();if(parent!==window)parent.postMessage({sp3:'salir'},location.origin);else location.href='../'};if(parent!==window)parent.postMessage({sp3:'lista'},location.origin);
 $('#bs').onclick=()=>{para();calla();compara(false);panel();pista(false);$('#fin').classList.remove('si');funde(()=>{esc='fuera';dest=0;va(0,true);$('#ini').classList.remove('no');document.body.classList.add('oc');dibuja();foto_()})};
 // comparar: la foto a un lado y el 3D vivo al otro
 function compara(si){const s=PAR[esc][ip];if(si){$('#z img').src='f/'+s.f.k+'.webp';$('#z img').alt=s.f.t;$('#z p').textContent=s.f.t}$('#z').classList.toggle('si',si);if(document.body.classList.toggle('comp',si)!==compara.o){compara.o=si;tam()}}
@@ -306,7 +309,7 @@ const au=new Audio();au.preload='none';const voz={on:false,k:null,fin:true,h:0,e
 const mmss=s=>{s=Math.max(0,Math.round(s));return (s/60|0)+':'+String(s%60).padStart(2,'0')},le=$('#gu .le'),ra=$('#gu input');
 const tope=()=>0;
 function calla(){voz.n++;voz.fin=true;voz.k=null;au.pause();document.body.classList.remove('oyendo')}
-function habla(t){const g=GU[t];if(!g)return calla();const n=++voz.n;voz.k=t;voz.fin=false;voz.esp=0;voz.ct=-1;voz.li=-1;voz.h=tope();le.innerHTML=g[2].map(l=>'<button>'+l[1]+'</button>').join('');[...le.children].forEach((b,i)=>b.onclick=()=>salta(g[2][i][0]+.01));le.scrollTop=0;document.body.classList.add('oyendo');au.src='a/'+g[0]+'.mp3?v=29';ra.max=g[1];au.play().catch(e=>{if(n==voz.n&&e.name!='AbortError'){voz.fin=e.name!='NotAllowedError';if(voz.fin)aviso('No se ha podido cargar el audio');oye()}});oye()}
+function habla(t){const g=GU[t];if(!g)return calla();const n=++voz.n;voz.k=t;voz.fin=false;voz.esp=0;voz.ct=-1;voz.li=-1;voz.h=tope();le.innerHTML=g[2].map(l=>'<button>'+l[1]+'</button>').join('');[...le.children].forEach((b,i)=>b.onclick=()=>salta(g[2][i][0]+.01));le.scrollTop=0;document.body.classList.add('oyendo');au.src='a/'+g[0]+'.mp3?v=30';ra.max=g[1];au.play().catch(e=>{if(n==voz.n&&e.name!='AbortError'){voz.fin=e.name!='NotAllowedError';if(voz.fin)aviso('No se ha podido cargar el audio');oye()}});oye()}
 function salta(s){const g=GU[voz.k];if(!g)return;s=T.MathUtils.clamp(s,0,g[1]-.05);voz.sc=0;if(voz.fin){voz.fin=false;voz.h=tope()}au.currentTime=s;au.play().catch(()=>{});oye()}
 function oye(){const g=GU[voz.k];if(!g)return;const s=voz.fin?g[1]:au.currentTime,on=!voz.fin&&!au.paused;$('#gp use').setAttribute('href',on?'#i-pausa':'#i-play');$('#gp').setAttribute('aria-label',on?'Pausar':'Escuchar');ra.value=s;ra.style.setProperty('--p',s/g[1]);ra.setAttribute('aria-valuetext',mmss(s)+' de '+mmss(g[1]));$('#gu time').textContent=mmss(s)+' / '+mmss(g[1]);
   const i=voz.fin?-1:g[2].findLastIndex(l=>s>=l[0]);if(i!=voz.li||voz.fin){voz.li=i;[...le.children].forEach((b,j)=>{b.classList.toggle('ya',voz.fin||j<i);b.classList.toggle('on',j==i)});if(i>=0&&performance.now()>voz.sc){const b=le.children[i];le.scrollTo({top:b.offsetTop-le.clientHeight*.30,behavior:reducido?'auto':'smooth'})}}}
@@ -318,7 +321,7 @@ ra.oninput=()=>salta(+ra.value);['wheel','touchmove'].forEach(e=>le.addEventList
 $('#bv').onclick=()=>{voz.on=!voz.on;try{localStorage.setItem('sp55voz',voz.on?'si':'no')}catch{}bvo();aviso(voz.on?'La audioguía sonará sola en cada parada':'La audioguía solo sonará si la pides',2600);voz.on?habla(PAR[esc][ip].t):calla()};
 let vis=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){vis=!voz.fin&&!au.paused;if(rec.on)au.pause()}else if(vis&&rec.on)au.play().catch(()=>{})});
 // película
-$('#pe').onclick=()=>{const v=$('#cine video');if(!v.src)v.src='pelicula.mp4?v=29';calla();$('#cine').showModal();v.play().catch(()=>{})};const fcine=()=>{$('#cine video').pause();$('#cine').close()};$('#cine .cierra').onclick=fcine;$('#cine').addEventListener('close',()=>$('#cine video').pause());$('#cine').onclick=e=>{if(e.target.id=='cine')fcine()};
+$('#pe').onclick=()=>{const v=$('#cine video');if(!v.src)v.src='pelicula.mp4?v=30';calla();$('#cine').showModal();v.play().catch(()=>{})};const fcine=()=>{$('#cine video').pause();$('#cine').close()};$('#cine .cierra').onclick=fcine;$('#cine').addEventListener('close',()=>$('#cine video').pause());$('#cine').onclick=e=>{if(e.target.id=='cine')fcine()};
 // ---------- plano
 fetch('plano.svg').then(r=>r.text()).then(t=>{t=t.replaceAll('#46192f','@').replaceAll('#fff','#17140F').replaceAll('@','#F6F2EA').replaceAll('#b0568a','#E3C36A').replaceAll('#d3b7cb','#8d8373').replaceAll('Hk,sans-serif','It,sans-serif');$('#m .sv').innerHTML=t;document.querySelectorAll('#m .n').forEach(c=>c.onclick=()=>{para();const i=PAR.dentro.findIndex(s=>s.n==c.dataset.n);esc=='dentro'?va(i):cambia('dentro',i);if(innerWidth<900)panel()});ficha()});
 // ---------- bucle
