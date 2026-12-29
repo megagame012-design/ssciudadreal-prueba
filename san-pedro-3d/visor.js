@@ -1,6 +1,6 @@
-import * as T from './three.js?v=26';
-import {MeshoptDecoder as MD} from './meshopt.js?v=26';
-import {exterior} from './exterior.js?v=26';
+import * as T from './three.js?v=27';
+import {MeshoptDecoder as MD} from './meshopt.js?v=27';
+import {exterior} from './exterior.js?v=27';
 const $=s=>document.querySelector(s),E=.062,W=(X,Y,z=1.62)=>new T.Vector3((X-70)*E,z,(Y-282.5)*E),mob=matchMedia('(max-width:760px)').matches,cv=$('#c');
 const R=new T.WebGLRenderer({canvas:cv,antialias:true,stencil:true,preserveDrawingBuffer:location.hostname=='localhost',powerPreference:'high-performance'});R.setPixelRatio(Math.min(devicePixelRatio,mob?1.75:2));R.toneMapping=T.CustomToneMapping;
 // color de cine: AgX y encima una curva propia para dentro (exposición negativa) y otra para fuera
@@ -9,7 +9,7 @@ T.ShaderChunk.tonemapping_pars_fragment=T.ShaderChunk.tonemapping_pars_fragment.
  float l=dot(c,vec3(.3,.59,.11));c=mix(vec3(l),c,mix(1.16,.90,dn));c+=mix(vec3(-.006,.0,.014)*(1.-l),vec3(.0),dn);c+=mix(vec3(.022,.008,-.018)*l,vec3(0.),dn);
  return pow(clamp(c,0.,1.),vec3(2.2));}`);if(!T.ShaderChunk.tonemapping_pars_fragment.includes('float dn='))console.error('curva de color sin aplicar');R.localClippingEnabled=true;
 const cam=new T.PerspectiveCamera(66,1,.08,260);cam.rotation.order='YXZ';let yaw=0,pit=0;
-const VE='?v=26',TL=new T.TextureLoader(),AN=Math.min(8,R.capabilities.getMaxAnisotropy()),hechas={};
+const VE='?v=27',TL=new T.TextureLoader(),AN=Math.min(8,R.capabilities.getMaxAnisotropy()),hechas={};
 const tex=(u,rep,srgb=true)=>hechas[u]??=new Promise((ok,no)=>TL.load(u+VE,t=>{t.colorSpace=srgb?T.SRGBColorSpace:T.NoColorSpace;t.anisotropy=AN;if(rep)t.wrapS=t.wrapT=T.RepeatWrapping;ok(t)},undefined,no));
 const ESC={},curva=v=>Math.pow(v,.8)*1.05; // abre un poco las sombras, igual que en el mapa de luz
 // ---------- interior: mallas comprimidas, texturas en proyección triplanar, luz horneada y reflejos
@@ -260,7 +260,7 @@ const PNL={bi:'#ind',bp:'#m',bh:'#ayu'};function panel(q){for(const k in PNL){co
 for(const k in PNL)$('#'+k).onclick=()=>panel(PNL[k]);$('#mas').onclick=()=>{panel('#ayu');$('#ayu').style.zIndex=13};document.querySelectorAll('aside .cierra').forEach(b=>b.onclick=()=>{panel();$('#ayu').style.zIndex=''});
 $('#bn').onclick=e=>{const o=cv.classList.toggle('bn');$('#bn').classList.toggle('on',o);$('#bn').setAttribute('aria-pressed',o)};
 const pc=document.documentElement;if(!pc.requestFullscreen)$('#bf').style.display='none';$('#bf').onclick=()=>document.fullscreenElement?document.exitFullscreen():pc.requestFullscreen().catch(()=>{});
-$('#bs').onclick=()=>{para();calla();compara(false);panel();$('#fin').classList.remove('si');$('#ini').classList.remove('no');document.body.classList.add('oc')};
+$('#bs').onclick=()=>{para();calla();compara(false);panel();$('#fin').classList.remove('si');$('#ini').classList.remove('no');document.body.classList.add('oc');port.t=performance.now();port.a=1;esc=='fuera'?va(0,true):cambia('fuera',0)};
 // comparar: la foto a un lado y el 3D vivo al otro
 function compara(si){const s=PAR[esc][ip];if(si){$('#z img').src='f/'+s.f.k+'.webp';$('#z img').alt=s.f.t;$('#z p').textContent=s.f.t}$('#z').classList.toggle('si',si);if(document.body.classList.toggle('comp',si)!==compara.o){compara.o=si;tam()}}
 $('#cmp').onclick=()=>{para();panel();compara(true)};$('#z .cierra').onclick=()=>compara(false);
@@ -280,7 +280,7 @@ const au=new Audio();au.preload='none';const voz={on:false,k:null,fin:true,h:0,e
 const mmss=s=>{s=Math.max(0,Math.round(s));return (s/60|0)+':'+String(s%60).padStart(2,'0')},le=$('#gu .le'),ra=$('#gu input');
 const tope=()=>{const c=CAP.find(c=>c.n==voz.k);return Math.max(c?c.g:0,rec.t)};
 function calla(){voz.n++;voz.fin=true;voz.k=null;au.pause();document.body.classList.remove('oyendo')}
-function habla(t){const g=GU[t];if(!g)return calla();const n=++voz.n;voz.k=t;voz.fin=false;voz.esp=0;voz.ct=-1;voz.li=-1;voz.h=tope();le.innerHTML=g[2].map(l=>'<button>'+l[1]+'</button>').join('');[...le.children].forEach((b,i)=>b.onclick=()=>salta(g[2][i][0]+.01));le.scrollTop=0;document.body.classList.add('oyendo');au.src='a/'+g[0]+'.mp3?v=26';ra.max=g[1];au.play().catch(e=>{if(n==voz.n&&e.name!='AbortError'){voz.fin=e.name!='NotAllowedError';if(voz.fin)aviso('No se ha podido cargar el audio');oye()}});oye()}
+function habla(t){const g=GU[t];if(!g)return calla();const n=++voz.n;voz.k=t;voz.fin=false;voz.esp=0;voz.ct=-1;voz.li=-1;voz.h=tope();le.innerHTML=g[2].map(l=>'<button>'+l[1]+'</button>').join('');[...le.children].forEach((b,i)=>b.onclick=()=>salta(g[2][i][0]+.01));le.scrollTop=0;document.body.classList.add('oyendo');au.src='a/'+g[0]+'.mp3?v=27';ra.max=g[1];au.play().catch(e=>{if(n==voz.n&&e.name!='AbortError'){voz.fin=e.name!='NotAllowedError';if(voz.fin)aviso('No se ha podido cargar el audio');oye()}});oye()}
 function salta(s){const g=GU[voz.k];if(!g)return;s=T.MathUtils.clamp(s,0,g[1]-.05);voz.sc=0;if(voz.fin){voz.fin=false;voz.h=tope()}au.currentTime=s;au.play().catch(()=>{});oye()}
 function oye(){const g=GU[voz.k];if(!g)return;const s=voz.fin?g[1]:au.currentTime,on=!voz.fin&&!au.paused;$('#gp use').setAttribute('href',on?'#i-pausa':'#i-play');$('#gp').setAttribute('aria-label',on?'Pausar':'Escuchar');ra.value=s;ra.style.setProperty('--p',s/g[1]);ra.setAttribute('aria-valuetext',mmss(s)+' de '+mmss(g[1]));$('#gu time').textContent=mmss(s)+' / '+mmss(g[1]);
   const i=voz.fin?-1:g[2].findLastIndex(l=>s>=l[0]);if(i!=voz.li||voz.fin){voz.li=i;[...le.children].forEach((b,j)=>{b.classList.toggle('ya',voz.fin||j<i);b.classList.toggle('on',j==i)});if(i>=0&&performance.now()>voz.sc){const b=le.children[i];le.scrollTo({top:b.offsetTop-le.clientHeight*.30,behavior:reducido?'auto':'smooth'})}}}
@@ -293,7 +293,7 @@ $('#bv').onclick=()=>{voz.on=!voz.on;try{localStorage.setItem('sp55voz',voz.on?'
 function pausa(){if(rec.on){para();au.pause()}else sigue()}
 let vis=false;document.addEventListener('visibilitychange',()=>{if(document.hidden){vis=!voz.fin&&!au.paused;if(rec.on)au.pause()}else if(vis&&rec.on)au.play().catch(()=>{})});
 // película
-$('#pe').onclick=()=>{const v=$('#cine video');if(!v.src)v.src='pelicula.mp4?v=26';if(rec.on)para();calla();$('#cine').showModal();v.play().catch(()=>{})};const fcine=()=>{$('#cine video').pause();$('#cine').close()};$('#cine .cierra').onclick=fcine;$('#cine').addEventListener('close',()=>$('#cine video').pause());$('#cine').onclick=e=>{if(e.target.id=='cine')fcine()};
+$('#pe').onclick=()=>{const v=$('#cine video');if(!v.src)v.src='pelicula.mp4?v=27';if(rec.on)para();calla();$('#cine').showModal();v.play().catch(()=>{})};const fcine=()=>{$('#cine video').pause();$('#cine').close()};$('#cine .cierra').onclick=fcine;$('#cine').addEventListener('close',()=>$('#cine video').pause());$('#cine').onclick=e=>{if(e.target.id=='cine')fcine()};
 // ---------- plano
 fetch('plano.svg').then(r=>r.text()).then(t=>{t=t.replaceAll('#46192f','@').replaceAll('#fff','#17140F').replaceAll('@','#F6F2EA').replaceAll('#b0568a','#E3C36A').replaceAll('#d3b7cb','#8d8373').replaceAll('Hk,sans-serif','It,sans-serif');$('#m .sv').innerHTML=t;document.querySelectorAll('#m .n').forEach(c=>c.onclick=()=>{para();const i=PAR.dentro.findIndex(s=>s.n==c.dataset.n);esc=='dentro'?va(i):cambia('dentro',i);if(innerWidth<900)panel()});ficha()});
 // ---------- bucle
@@ -303,7 +303,11 @@ const PL=new T.Plane(new T.Vector3(0,0,-1),1e3);
 function puertas(dt){for(const k in PTAS){const h=PTAS[k].userData,c=PTAS[k].position;if(!rec.on&&esc=='dentro'&&Math.hypot(cam.position.x-c.x,cam.position.z-c.z)<3.2&&!k.startsWith('calle'))h.ab=1;const v=h.ab-h.q;if(Math.abs(v)>.0005){h.q+=T.MathUtils.clamp(v*2.4,-.62,.62)*dt*(Math.min(1,.18+h.q*5));PTAS[k].rotation.y=h.gir*h.q*(k=='camarin'?1.43:k.startsWith('calle')?1.49:1.72);const o=ESC.fuera&&ESC.fuera.userData.mov[k];if(o)o.rotation.y=PTAS[k].rotation.y}}const F=ESC.fuera;if(F&&esc=='fuera'){const u=F.userData;u.tiempo.value+=dt;toque=Math.max(0,toque-dt);let i=0;for(const k in u.camp){const h=u.camp[k],A=Math.min(1,toque/5)*(k=='camp_7'||k=='camp_6'?0:.85),w=2.15+i*.13;h.userData.q=A*Math.sin(u.tiempo.value*w+i*1.3);h.quaternion.setFromAxisAngle(h.userData.eje,h.userData.q);i++}}}let toque=0;function toca(){toque=18}
 // la puerta de la calle deja ver el interior mientras se abre
 const hueco=new T.Mesh(new T.PlaneGeometry(2.04,2.60),new T.MeshBasicMaterial({colorWrite:false,depthWrite:false,stencilWrite:true,stencilRef:1,stencilFunc:T.AlwaysStencilFunc,stencilZPass:T.ReplaceStencilOp}));hueco.position.set(9.796,1.30,11.915);hueco.renderOrder=90;let matD=null;
-function dibuja(){const nr=esc=='fuera'?.12:.08,fr=esc=='fuera'?1400:260;if(cam.far!=fr){cam.far=fr;cam.near=nr;cam.updateProjectionMatrix()}const D=ESC.dentro,ver=esc=='fuera'&&D&&PTAS.calle_a&&PTAS.calle_a.userData.q>.004;PL.constant=esc=='fuera'?11.18:1e3;if(D&&!matD){matD=new Set;D.traverse(o=>{if(o.material)matD.add(o.material)});}
+// en la portada la cámara respira un poco; al empezar vuelve a su sitio
+const port={a:0,t:0,p:new T.Vector3,q:new T.Quaternion,h:0,p0:new T.Vector3,q0:new T.Quaternion};
+function dibuja(){const h=port.h?1-T.MathUtils.smootherstep((performance.now()-port.h)/1000,0,2.4):0;if(!h)port.h=0;if(port.a<.001&&!h||esc!='fuera')return dibuja_();const t=(performance.now()-port.t)/1000;port.p0.copy(cam.position);port.q0.copy(cam.quaternion);
+ if(h){cam.position.lerp(port.p,h);cam.quaternion.slerp(port.q,h)}if(!reducido){cam.position.x+=Math.sin(t*.21)*.55*port.a;cam.position.y+=Math.sin(t*.16)*.16*port.a}cam.updateMatrixWorld();dibuja_();cam.position.copy(port.p0);cam.quaternion.copy(port.q0);cam.updateMatrixWorld()}
+function dibuja_(){const nr=esc=='fuera'?.12:.08,fr=esc=='fuera'?1400:260;if(cam.far!=fr){cam.far=fr;cam.near=nr;cam.updateProjectionMatrix()}const D=ESC.dentro,ver=esc=='fuera'&&D&&PTAS.calle_a&&PTAS.calle_a.userData.q>.004;PL.constant=esc=='fuera'?11.18:1e3;if(D&&!matD){matD=new Set;D.traverse(o=>{if(o.material)matD.add(o.material)});}
   if(ESC.fuera&&hueco.parent!=ESC.fuera)ESC.fuera.add(hueco);hueco.visible=!!ver;R.toneMappingExposure=EXP[esc];
   if(matD&&dibuja.v!==!!ver){dibuja.v=!!ver;for(const m of matD){m.stencilWrite=!!ver;m.stencilRef=1;m.stencilFunc=ver?T.EqualStencilFunc:T.AlwaysStencilFunc}}
   R.autoClear=true;const F=ESC.fuera;
@@ -358,11 +362,11 @@ document.body.classList.add('oc');const F_CH=new T.Plane(new T.Vector3(0,-1,0),1
  zeta(){const b=this.zb,n=b.length/4,o=new Uint8Array(n*2);for(let i=0;i<n;i++){o[i*2]=b[i*4+1];o[i*2+1]=b[i*4]}let s='';for(let i=0;i<o.length;i+=32768)s+=String.fromCharCode.apply(null,o.subarray(i,i+32768));return btoa(s)},
  toca(e,px){const r=new T.Raycaster();r.camera=cam;return px.map(([x,y])=>{r.setFromCamera(new T.Vector2(x/innerWidth*2-1,1-y/innerHeight*2),cam);const h=r.intersectObjects(ESC[e].children,true).find(q=>q.object.visible&&!q.object.isSprite&&!q.object.isPoints);return h?[h.point.x,-h.point.z,h.point.y].map(v=>+v.toFixed(3)):null})}};
 window.__v={voz,au,CAP,habla,preparar,pinta:(n=1,dt=.001)=>{for(let i=0;i<n;i++)paso(dt,0);dibuja()},rec,REC,PTAS,sigue,para,paso1:d=>paso(d,0),vu:()=>vuelo,choca,dib:dibuja,cambia,va,cam,ESC,EXP,PAR,estado:()=>({esc,ip,p:cam.position.toArray(),info:R.info.render}),pon:(p,y,q)=>{aire=false;vuelo=null;cam.position.set(...p);yaw=y;pit=q}};
-// portada: la foto se convierte en el 3D; la raya se puede arrastrar
-{const es=$('.es'),ry=$('#raya');let x=100,an=0;const pon=v=>{x=T.MathUtils.clamp(v,0,100);es.style.setProperty('--x',x.toFixed(2));ry.setAttribute('aria-valuenow',Math.round(x))},para_=()=>{cancelAnimationFrame(an);es.classList.remove('solo')};
- const de=e=>{const r=es.getBoundingClientRect();pon(((e.clientX-r.left)/r.width-.5)/.3927*100)};let ag=false;es.onpointerdown=e=>{para_();ag=true;es.setPointerCapture(e.pointerId);de(e)};es.onpointermove=e=>{if(ag)de(e)};es.onpointerup=es.onpointercancel=()=>ag=false;
- ry.onkeydown=e=>{const d={ArrowLeft:-4,ArrowRight:4}[e.key];if(d){para_();e.stopPropagation();e.preventDefault();pon(x+d)}};
- if(reducido)pon(48);else{es.classList.add('solo');Promise.all([...es.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>{let t0=0;const s=u=>u*u*u*(u*(6*u-15)+10),f=t=>{t0||=t;const u=(t-t0)/1000;if(u<1.1)pon(100);else if(u<3.7)pon(100-88*s((u-1.1)/2.6));else if(u<5.3)pon(12+36*s((u-3.7)/1.6));else{pon(48);return para_()}an=requestAnimationFrame(f)};an=requestAnimationFrame(f)})}}
+// portada: el 3D vivo, en blanco y negro, en el primer plano de la visita. Al empezar, el color se abre desde la torre
+const entra=guiada=>{const I=$('#ini'),g=$('.gr');if(I.classList.contains('sale'))return;I.classList.add('sale');const fin=()=>{I.classList.add('no');port.a=0;setTimeout(()=>{I.classList.remove('sale');g.style.removeProperty('--h')},1000)},ui=()=>document.body.classList.remove('oc');
+ if(reducido){ui();if(guiada){rec.t=0;sigue()}return fin()}
+ const t0=performance.now();let a=0,b=0;const f=()=>{const u=(performance.now()-t0)/1000,s=T.MathUtils.smootherstep(u,.25,2.9);g.style.setProperty('--h',(-34+150*s*(.35+.65*s)).toFixed(2)+'vmax');port.a=1-T.MathUtils.smootherstep(u,0,1.1);
+  if(u>1.1&&!a){a=1;if(guiada){port.p.copy(cam.position);port.q.copy(cam.quaternion);port.h=performance.now();rec.t=0;sigue()}}if(u>1.9&&!b){b=1;ui()}if(u<2.95)requestAnimationFrame(f);else fin()};f()};
 $('#otra').onclick=()=>{$('#fin').classList.remove('si');rec.t=0;sigue()};$('#lib').onclick=()=>{$('#fin').classList.remove('si')};
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();window.__falla('El teléfono se ha quedado sin memoria para el 3D. Cierra otras pestañas y vuelve a entrar.')});
-preparar('fuera').then(()=>{va(0,true);const b=$('#ir');b.disabled=false;b.querySelector('span').textContent='Empezar el recorrido';const li=$('#li');li.disabled=false;b.onclick=()=>{$('#ini').classList.add('no');document.body.classList.remove('oc');rec.t=0;sigue()};li.onclick=()=>{$('#ini').classList.add('no');document.body.classList.remove('oc');aviso(matchMedia('(pointer:coarse)').matches?'Arrastra para mirar. Toca el suelo para caminar.':'Arrastra para mirar. Haz clic en el suelo o usa las flechas para caminar.',6500)};preparar('dentro')}).catch(e=>{console.error(e);$('#ir span').textContent='No se ha podido cargar'});
+preparar('fuera').then(()=>{va(0,true);port.t=performance.now();port.a=1;requestAnimationFrame(()=>requestAnimationFrame(()=>$('#ini').classList.add('lista')));const b=$('#ir');b.disabled=false;b.querySelector('span').textContent='Empezar el recorrido';const li=$('#li');li.disabled=false;b.onclick=()=>entra(true);li.onclick=()=>{entra(false);setTimeout(()=>aviso(matchMedia('(pointer:coarse)').matches?'Arrastra para mirar. Toca el suelo para caminar.':'Arrastra para mirar. Haz clic en el suelo o usa las flechas para caminar.',6500),reducido?0:2300)};preparar('dentro')}).catch(e=>{console.error(e);$('#ir span').textContent='No se ha podido cargar'});
